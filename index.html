@@ -48,63 +48,40 @@
     .bg-wax-texture {
       background-color: #1C1815;
       background-image:
-        linear-gradient(180deg, rgba(24, 20, 17, 0.72) 0%, rgba(28, 24, 21, 0.88) 100%),
+        linear-gradient(180deg, rgba(28, 24, 21, 0.78) 0%, rgba(28, 24, 21, 0.90) 100%),
         url('assets/bg-panal-oscuro.jpeg'),
         radial-gradient(rgba(229, 154, 26, 0.06) 1px, transparent 0);
       background-size: cover, cover, 28px 28px;
       background-position: center, center, 0 0;
     }
 
-    /* Capas laterales de goteo */
-    .hero-drip-side {
-      position: absolute;
-      top: 0;
-      width: 44vw;
-      max-width: 560px;
-      height: auto;
-      max-height: 210px;
-      object-fit: cover;
-      pointer-events: none;
-      z-index: 2;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
-    }
     /* Goteo lateral izquierdo y derecho en el Hero */
     .hero-drip-side {
       position: absolute;
       top: 0;
-      width: 56vw;
-      max-width: 680px;
-      height: 290px;
+      width: 48vw;
+      max-width: 600px;
+      max-height: 250px;
       object-fit: cover;
+      object-position: top center;
       pointer-events: none;
       z-index: 2;
-      mix-blend-mode: multiply;
-      filter: contrast(1.14) saturate(1.12) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.52));
+      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
     }
-    .hero-drip-left {
-      left: 0;
-      object-position: left top;
-      -webkit-mask-image:
-        radial-gradient(ellipse 72% 86% at 0% 0%, #000 58%, transparent 100%);
-      mask-image:
-        radial-gradient(ellipse 72% 86% at 0% 0%, #000 58%, transparent 100%);
-    }
-    .hero-drip-right {
-      right: 0;
-      object-position: right top;
-      -webkit-mask-image:
-        radial-gradient(ellipse 72% 86% at 100% 0%, #000 58%, transparent 100%);
-      mask-image:
-        radial-gradient(ellipse 72% 86% at 100% 0%, #000 58%, transparent 100%);
-    }
+    .hero-drip-left { left: 0; }
+    .hero-drip-right { right: 0; }
 
-    @media (min-width: 640px) {
-      .hero-drip-side {
-        width: 48vw;
-        max-width: 640px;
-        height: 320px;
-      }
+    /* Botánica inferior del Hero: integra los PNG de esquinas sobre cera oscura */
+    .hero-botanical-corner {
+      mix-blend-mode: lighten;
+      filter: contrast(1.16) brightness(0.96) saturate(1.15) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
+      -webkit-mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
     }
+    .hero-drip-left { left: 0; }
+    .hero-drip-right { right: 0; transform: scaleX(-1); }
 
     /* Patrón hexagonal de panal sutil para la sección crema */
     .bg-honeycomb-cream {
@@ -117,66 +94,50 @@
       background: linear-gradient(135deg, #A45B0E 0%, #C97A16 48%, #D4881A 100%);
     }
 
-    /* Integración de ilustraciones botánicas */
+    /* Integración de grabados dorados */
+    .botanical-ink-dark {
+      mix-blend-mode: screen;
+      filter: contrast(1.18) brightness(1.06) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+    }
     .botanical-ink-light {
       mix-blend-mode: multiply;
-      filter: contrast(1.06);
+      filter: contrast(1.22) brightness(0.98);
     }
 
-    .botanical-ink-dark {
-      filter: brightness(1.36) contrast(1.1) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+    /* Flotación suave en reposo */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(4deg); }
     }
-
-    /* Botánica inferior del Hero: suaviza bordes sobre fondo oscuro */
-    .hero-botanical-corner {
-      mix-blend-mode: lighten;
-      filter: contrast(1.18) brightness(0.96) saturate(1.18) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
-      -webkit-mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
-      mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
+    @keyframes floatSoftAlt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-4deg); }
     }
+    .bee-float-1 { animation: floatSoft 3.8s ease-in-out infinite; }
+    .bee-float-2 { animation: floatSoftAlt 4.4s ease-in-out infinite; }
 
-    /* Oscilación orgánica tipo vuelo suspendido */
-    @keyframes beeHoverA {
-      0%   { transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1); }
-      22%  { transform: translate3d(3px, -5px, 0) rotate(2.4deg) scale(1.02); }
-      48%  { transform: translate3d(-2.5px, 2px, 0) rotate(-3.2deg) scale(0.99); }
-      74%  { transform: translate3d(2px, -3.5px, 0) rotate(1.8deg) scale(1.015); }
-      100% { transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1); }
-    }
-
-    @keyframes beeHoverB {
-      0%   { transform: translate3d(0px, 0px, 0) rotate(2deg) scale(1); }
-      28%  { transform: translate3d(-3.5px, 4.5px, 0) rotate(-2.8deg) scale(1.015); }
-      56%  { transform: translate3d(3px, -3px, 0) rotate(3.4deg) scale(0.99); }
-      82%  { transform: translate3d(-1.5px, 2.5px, 0) rotate(-1.6deg) scale(1.02); }
-      100% { transform: translate3d(0px, 0px, 0) rotate(2deg) scale(1); }
-    }
-
-    .bee-float-1 {
-      animation: beeHoverA 2.2s ease-in-out infinite;
-      transform-origin: center;
-      will-change: transform;
-    }
-
-    .bee-float-2 {
-      animation: beeHoverB 2.65s ease-in-out infinite;
-      transform-origin: center;
-      will-change: transform;
-    }
-
+    /* Transición fluida para abejas reactivas al scroll */
     .scroll-bee {
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s linear;
       will-change: transform, opacity;
     }
 
-    /* Sello de Serodino: inclinación fija (-10deg) y aparición al bajar */
+    /* Movimiento controlado al hover sin escapar del viewport */
+    .bee-hover-target {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .scroll-bee:hover .bee-hover-target {
+      transform: translate3d(var(--hover-x, 0px), var(--hover-y, -8px), 0) rotate(var(--hover-rot, 10deg)) scale(1.08);
+    }
+
+    /* Sello de Serodino: sin giro, inclinación fija (-10deg) y aparición al bajar */
     .seal-reveal {
       opacity: 0;
       transform: translate3d(0, 18px, 0) rotate(-10deg) scale(0.96);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
-
     .seal-reveal.is-visible {
       opacity: 0.96;
       transform: translate3d(0, 0, 0) rotate(-10deg) scale(1);
@@ -184,7 +145,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .bee-float-1, .bee-float-2 { animation: none; }
-      .scroll-bee, .seal-reveal { transition: none; opacity: 0.96; transform: rotate(-10deg); }
+      .scroll-bee, .bee-hover-target { transition: none; }
+      .seal-reveal { transition: none; opacity: 0.96; transform: rotate(-10deg); }
     }
 
     /* Reveal al hacer scroll */
@@ -198,6 +160,7 @@
       transform: translateY(0);
     }
 
+    /* Transición de texto en el carrusel */
     .fact-transition {
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
@@ -205,6 +168,10 @@
       opacity: 0;
       transform: translateY(6px);
     }
+
+    /* Modal */
+    .modal-backdrop { transition: opacity 0.25s ease; }
+    .modal-panel { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
   </style>
 </head>
 <body class="font-sans bg-wax text-cream antialiased overflow-x-hidden selection:bg-honey/35 selection:text-cream">
@@ -285,7 +252,7 @@
 
       <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[22rem] sm:w-[54rem] sm:h-[30rem] rounded-full bg-honey/10 blur-3xl z-[1]"></div>
 
-      <!-- Plantas botánicas en esquinas inferiores del Hero -->
+      <!-- Plantas botánicas en ambas esquinas inferiores del Hero -->
       <img
         src="assets/botanica-esquina-izq.png"
         alt=""
@@ -303,46 +270,52 @@
         onerror="this.style.display='none'"
       />
 
-      <!-- Abeja 1: Cenital -->
-      <div class="scroll-bee pointer-events-none absolute left-[4%] sm:left-[12%] top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
-        <div class="bee-float-1">
-          <img
-            src="assets/abeja-cenital.png"
-            alt=""
-            aria-hidden="true"
-            class="w-11 h-11 sm:w-16 sm:h-16 object-contain botanical-ink-dark rotate-12 opacity-80 sm:opacity-100"
-            onerror="this.style.display='none'"
-          />
+      <!-- Abeja 1: Cenital (Izquierda superior) -->
+      <div class="scroll-bee pointer-events-auto cursor-pointer absolute left-[4%] sm:left-[12%] top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28" style="--hover-x: 12px; --hover-y: -8px; --hover-rot: 10deg;">
+        <div class="bee-hover-target">
+          <div class="bee-float-1">
+            <img
+              src="assets/abeja-cenital.png"
+              alt=""
+              aria-hidden="true"
+              class="w-11 h-11 sm:w-16 sm:h-16 object-contain botanical-ink-dark rotate-12 opacity-80 sm:opacity-100"
+              onerror="this.outerHTML='<svg class=&quot;w-12 h-12&quot; viewBox=&quot;0 0 64 64&quot; fill=&quot;none&quot;><ellipse cx=&quot;32&quot; cy=&quot;34&quot; rx=&quot;9&quot; ry=&quot;13&quot; fill=&quot;#E59A1A&quot; stroke=&quot;#FAF4E8&quot; stroke-width=&quot;1.6&quot;/><path d=&quot;M24 31H40M23.5 36.5H40.5&quot; stroke=&quot;#1C1815&quot; stroke-width=&quot;2.2&quot;/><ellipse cx=&quot;21&quot; cy=&quot;24&quot; rx=&quot;8&quot; ry=&quot;4.5&quot; transform=&quot;rotate(-24 21 24)&quot; fill=&quot;#FAF4E8&quot; fill-opacity=&quot;0.85&quot;/><ellipse cx=&quot;43&quot; cy=&quot;24&quot; rx=&quot;8&quot; ry=&quot;4.5&quot; transform=&quot;rotate(24 43 24)&quot; fill=&quot;#FAF4E8&quot; fill-opacity=&quot;0.85&quot;/></svg>'"
+            />
+          </div>
         </div>
       </div>
 
-      <!-- Abeja 2: Tres cuartos en vuelo -->
-      <div class="scroll-bee pointer-events-none absolute right-[4%] sm:right-[11%] top-[35%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
-        <div class="bee-float-2">
-          <img
-            src="assets/abeja-vuelo.png"
-            alt=""
-            aria-hidden="true"
-            class="w-12 h-12 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-80 sm:opacity-100"
-            onerror="this.style.display='none'"
-          />
+      <!-- Abeja 2: Tres cuartos en vuelo (Derecha media) -->
+      <div class="scroll-bee pointer-events-auto cursor-pointer absolute right-[4%] sm:right-[11%] top-[35%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32" style="--hover-x: -12px; --hover-y: -9px; --hover-rot: -10deg;">
+        <div class="bee-hover-target">
+          <div class="bee-float-2">
+            <img
+              src="assets/abeja-vuelo.png"
+              alt=""
+              aria-hidden="true"
+              class="w-12 h-12 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-80 sm:opacity-100"
+              onerror="this.outerHTML='<svg class=&quot;w-14 h-14&quot; viewBox=&quot;0 0 64 64&quot; fill=&quot;none&quot;><ellipse cx=&quot;32&quot; cy=&quot;34&quot; rx=&quot;9&quot; ry=&quot;13&quot; fill=&quot;#F2B705&quot; stroke=&quot;#FAF4E8&quot; stroke-width=&quot;1.6&quot;/><path d=&quot;M24 31H40M23.5 36.5H40.5&quot; stroke=&quot;#1C1815&quot; stroke-width=&quot;2.2&quot;/><ellipse cx=&quot;21&quot; cy=&quot;24&quot; rx=&quot;8&quot; ry=&quot;4.5&quot; transform=&quot;rotate(-24 21 24)&quot; fill=&quot;#FAF4E8&quot; fill-opacity=&quot;0.85&quot;/><ellipse cx=&quot;43&quot; cy=&quot;24&quot; rx=&quot;8&quot; ry=&quot;4.5&quot; transform=&quot;rotate(24 43 24)&quot; fill=&quot;#FAF4E8&quot; fill-opacity=&quot;0.85&quot;/></svg>'"
+            />
+          </div>
         </div>
       </div>
 
-      <!-- Abeja 3: En fuga hacia la izquierda -->
-      <div class="scroll-bee pointer-events-none hidden md:block absolute left-[17%] bottom-[16%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36">
-        <div class="bee-float-2">
-          <img
-            src="assets/abeja-vuelo.png"
-            alt=""
-            aria-hidden="true"
-            class="w-12 h-12 sm:w-14 sm:h-14 object-contain opacity-85 botanical-ink-dark -scale-x-100"
-            onerror="this.style.display='none'"
-          />
+      <!-- Abeja 3: En fuga hacia la izquierda (Inferior izquierda) -->
+      <div class="scroll-bee pointer-events-auto cursor-pointer hidden md:block absolute left-[17%] bottom-[16%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36" style="--hover-x: 14px; --hover-y: -7px; --hover-rot: 9deg;">
+        <div class="bee-hover-target">
+          <div class="bee-float-2">
+            <img
+              src="assets/abeja-vuelo.png"
+              alt=""
+              aria-hidden="true"
+              class="w-12 h-12 sm:w-14 sm:h-14 object-contain opacity-85 botanical-ink-dark -scale-x-100"
+              onerror="this.style.display='none'"
+            />
+          </div>
         </div>
       </div>
 
-      <!-- Sello de Serodino (+10% de tamaño, sin giro, inclinación fija y aparición al bajar) -->
+      <!-- Sello de Serodino (+10% respecto a w-40 h-40, sin giro, inclinación fija y aparición al bajar) -->
       <div
         id="serodinoSeal"
         class="seal-reveal pointer-events-none hidden lg:flex absolute right-[9%] bottom-[13%] w-44 h-44 items-center justify-center z-20"
@@ -404,14 +377,6 @@
 
     <!-- 3. NUESTRA COSECHA -->
     <section id="cosecha" class="relative bg-honeycomb-cream text-charcoal py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-caramel/20">
-      <img
-        src="assets/rama-carinata.png"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none hidden lg:block absolute -top-6 -right-8 w-64 xl:w-72 opacity-85 rotate-[-14deg] botanical-ink-light select-none"
-        onerror="this.style.display='none'"
-      />
-
       <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-14 reveal">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-forest mb-2">
@@ -427,7 +392,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
           <article class="reveal relative group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <div class="relative rounded-2xl bg-[#EFE4CE] aspect-[4/3] sm:aspect-auto sm:h-72 flex items-center justify-center overflow-hidden mb-5">
+            <div class="relative rounded-2xl bg-[#EFE4CE] h-72 flex items-center justify-center overflow-hidden mb-5">
               <span class="absolute top-3.5 right-3.5 z-10 w-14 h-14 rounded-full bg-honey text-waxDark font-bold text-xs flex flex-col items-center justify-center shadow-md border-2 border-[#FFFDF9]">
                 <span class="text-sm leading-none">500g</span>
                 <span class="text-[9px] uppercase tracking-wider opacity-80">Frasco</span>
@@ -438,8 +403,8 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="hidden w-full h-full flex items-center justify-center p-6">
-                <img src="assets/frasco-hexagonal.png" alt="Frasco Miel 500g" class="w-40 h-52 object-contain botanical-ink-light" />
+              <div class="hidden w-full h-full flex items-center justify-center p-6 text-center text-sm text-caramel font-serif">
+                Frasco de vidrio · 500 g
               </div>
             </div>
             <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Miel Pura de Monte · 500 g</h3>
@@ -452,7 +417,7 @@
           </article>
 
           <article class="reveal group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <div class="relative rounded-2xl bg-[#EFE4CE] aspect-[4/3] sm:aspect-auto sm:h-72 flex items-center justify-center overflow-hidden mb-5">
+            <div class="relative rounded-2xl bg-[#EFE4CE] h-72 flex items-center justify-center overflow-hidden mb-5">
               <span class="absolute top-3.5 right-3.5 z-10 w-14 h-14 rounded-full bg-forest text-cream font-bold text-xs flex flex-col items-center justify-center shadow-md border-2 border-[#FFFDF9]">
                 <span class="text-sm leading-none">250g</span>
                 <span class="text-[9px] uppercase tracking-wider opacity-85">Frasco</span>
@@ -463,8 +428,8 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="hidden w-full h-full flex items-center justify-center p-6">
-                <img src="assets/frasco-hexagonal.png" alt="Frasco Miel 250g" class="w-36 h-44 object-contain botanical-ink-light" />
+              <div class="hidden w-full h-full flex items-center justify-center p-6 text-center text-sm text-caramel font-serif">
+                Frasco de vidrio · 250 g
               </div>
             </div>
             <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Miel Pura de Monte · 250 g</h3>
