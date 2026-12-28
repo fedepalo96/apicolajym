@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApícolaJyM v2 — Miel Pura de Monte | Serodino & Rosario</title>
+  <title>ApícolaJyM v2 — Miel Pura de Monte | Serodino &amp; Rosario</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -55,7 +55,7 @@
       background-position: center, center, 0 0;
     }
 
-    /* Capas laterales de goteo: dejan el centro libre y evitan el corte horizontal */
+    /* Capas laterales de goteo */
     .hero-drip-side {
       position: absolute;
       top: 0;
@@ -112,12 +112,12 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23B86B14' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23B86B14' stroke-opacity='0.06' stroke-width='1.2'/%3E%3C/svg%3E");
     }
 
-    /* Fondo ámbar/dorado intenso con degradado para la sección Saberes */
+    /* Fondo ámbar/dorado intenso para Saberes */
     .bg-amber-banner {
       background: linear-gradient(135deg, #A45B0E 0%, #C97A16 48%, #D4881A 100%);
     }
 
-    /* Integración de ilustraciones botánicas en tinta ocre (#B87323) */
+    /* Integración de ilustraciones botánicas */
     .botanical-ink-light {
       mix-blend-mode: multiply;
       filter: contrast(1.06);
@@ -127,7 +127,15 @@
       filter: brightness(1.36) contrast(1.1) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
     }
 
-    /* Oscilación orgánica tipo vuelo suspendido (micro-vibración + deriva en el lugar) */
+    /* Botánica inferior del Hero: suaviza bordes sobre fondo oscuro */
+    .hero-botanical-corner {
+      mix-blend-mode: lighten;
+      filter: contrast(1.18) brightness(0.96) saturate(1.18) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
+      -webkit-mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
+    }
+
+    /* Oscilación orgánica tipo vuelo suspendido */
     @keyframes beeHoverA {
       0%   { transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1); }
       22%  { transform: translate3d(3px, -5px, 0) rotate(2.4deg) scale(1.02); }
@@ -149,18 +157,19 @@
       transform-origin: center;
       will-change: transform;
     }
+
     .bee-float-2 {
       animation: beeHoverB 2.65s ease-in-out infinite;
       transform-origin: center;
       will-change: transform;
     }
-    /* Rotación del sello impulsada por scroll */
-    .seal-spin {
-      will-change: transform;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .scroll-bee {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s linear;
+      will-change: transform, opacity;
     }
 
-    /* Sello de Serodino: sin giro, inclinación fija (-10deg) y aparición al bajar */
+    /* Sello de Serodino: inclinación fija (-10deg) y aparición al bajar */
     .seal-reveal {
       opacity: 0;
       transform: translate3d(0, 18px, 0) rotate(-10deg) scale(0.96);
@@ -175,7 +184,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       .bee-float-1, .bee-float-2 { animation: none; }
-      .scroll-bee, .seal-spin { transition: none; }
       .scroll-bee, .seal-reveal { transition: none; opacity: 0.96; transform: rotate(-10deg); }
     }
 
@@ -190,7 +198,6 @@
       transform: translateY(0);
     }
 
-    /* Transición de texto en el carrusel de curiosidades */
     .fact-transition {
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
@@ -259,9 +266,8 @@
   </header>
 
   <main>
-    <!-- 2. HERO (FONDO OSCURO DE CERA + GOTEO LATERAL + BOTÁNICA + ABEJAS PARALLAX) -->
+    <!-- 2. HERO -->
     <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[540px] sm:min-h-[610px] flex flex-col justify-center pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-honey/25">
-      <!-- Goteo lateral izquierdo y derecho (deja el centro libre para el H1) -->
       <img
         src="assets/goteo-miel.png"
         alt=""
@@ -277,32 +283,27 @@
         onerror="this.style.display='none'"
       />
 
-      <!-- Glow radial cálido detrás del título -->
       <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[22rem] sm:w-[54rem] sm:h-[30rem] rounded-full bg-honey/10 blur-3xl z-[1]"></div>
 
-      <!-- Ramitas botánicas inferiores (Carinata) -->
-      <svg class="pointer-events-none hidden sm:block absolute bottom-0 left-0 w-44 lg:w-56 opacity-80 select-none z-[5]" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-        <path d="M-10 185C28 140 58 105 92 78" stroke="#3A5A40" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M35 138C22 120 18 102 22 86" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
-        <path d="M62 108C80 108 98 114 114 128" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="18" cy="112" rx="14" ry="5" transform="rotate(-38 18 112)" fill="#3A5A40" fill-opacity="0.78"/>
-        <ellipse cx="52" cy="144" rx="16" ry="5.5" transform="rotate(-18 52 144)" fill="#4E6B3A" fill-opacity="0.72"/>
-        <ellipse cx="96" cy="112" rx="14" ry="5" transform="rotate(24 96 112)" fill="#3A5A40" fill-opacity="0.78"/>
-        <circle cx="92" cy="76" r="5" fill="#F2B705"/><circle cx="101" cy="79" r="4" fill="#E59A1A"/><circle cx="96" cy="68" r="4" fill="#F6C844"/>
-        <circle cx="22" cy="84" r="4.5" fill="#F2B705"/><circle cx="15" cy="78" r="3.5" fill="#F6C844"/>
-      </svg>
-      <svg class="pointer-events-none hidden sm:block absolute bottom-0 right-0 w-44 lg:w-56 opacity-80 select-none z-[5]" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-        <path d="M230 185C192 140 162 105 128 78" stroke="#3A5A40" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M185 138C198 120 202 102 198 86" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
-        <path d="M158 108C140 108 122 114 106 128" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="202" cy="112" rx="14" ry="5" transform="rotate(38 202 112)" fill="#3A5A40" fill-opacity="0.78"/>
-        <ellipse cx="168" cy="144" rx="16" ry="5.5" transform="rotate(18 168 144)" fill="#4E6B3A" fill-opacity="0.72"/>
-        <ellipse cx="124" cy="112" rx="14" ry="5" transform="rotate(-24 124 112)" fill="#3A5A40" fill-opacity="0.78"/>
-        <circle cx="128" cy="76" r="5" fill="#F2B705"/><circle cx="119" cy="79" r="4" fill="#E59A1A"/><circle cx="124" cy="68" r="4" fill="#F6C844"/>
-        <circle cx="198" cy="84" r="4.5" fill="#F2B705"/><circle cx="205" cy="78" r="3.5" fill="#F6C844"/>
-      </svg>
+      <!-- Plantas botánicas en esquinas inferiores del Hero -->
+      <img
+        src="assets/botanica-esquina-izq.png"
+        alt=""
+        aria-hidden="true"
+        style="--mask-x: 0%;"
+        class="hero-botanical-corner pointer-events-none hidden sm:block absolute -bottom-3 -left-3 w-48 md:w-56 lg:w-64 object-contain opacity-95 select-none z-[5]"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="assets/botanica-esquina-der.png"
+        alt=""
+        aria-hidden="true"
+        style="--mask-x: 100%;"
+        class="hero-botanical-corner pointer-events-none hidden sm:block absolute -bottom-3 -right-3 w-48 md:w-56 lg:w-64 object-contain opacity-95 select-none z-[5]"
+        onerror="this.style.display='none'"
+      />
 
-      <!-- Abeja 1: Cenital (Izquierda superior) -->
+      <!-- Abeja 1: Cenital -->
       <div class="scroll-bee pointer-events-none absolute left-[4%] sm:left-[12%] top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
         <div class="bee-float-1">
           <img
@@ -315,7 +316,7 @@
         </div>
       </div>
 
-      <!-- Abeja 2: Tres cuartos en vuelo (Derecha media) -->
+      <!-- Abeja 2: Tres cuartos en vuelo -->
       <div class="scroll-bee pointer-events-none absolute right-[4%] sm:right-[11%] top-[35%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
         <div class="bee-float-2">
           <img
@@ -328,7 +329,7 @@
         </div>
       </div>
 
-      <!-- Abeja 3: En fuga hacia la izquierda (Inferior izquierda) -->
+      <!-- Abeja 3: En fuga hacia la izquierda -->
       <div class="scroll-bee pointer-events-none hidden md:block absolute left-[17%] bottom-[16%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36">
         <div class="bee-float-2">
           <img
@@ -341,15 +342,16 @@
         </div>
       </div>
 
-      <!-- Sello nuevo de Serodino (sin giro, inclinación fija y aparición al bajar) -->
+      <!-- Sello de Serodino (+20% de tamaño, sin giro, inclinación fija y aparición al bajar) -->
       <div
         id="serodinoSeal"
-        class="seal-reveal pointer-events-none hidden lg:flex absolute right-[10%] bottom-[14%] w-32 h-32 items-center justify-center z-20"
+        class="seal-reveal pointer-events-none hidden lg:flex absolute right-[9%] bottom-[13%] w-40 h-40 items-center justify-center z-20"
       >
         <img
           src="assets/sello-serodino.png"
           alt="Sello de Serodino"
           class="w-full h-full object-contain rounded-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]"
+          onerror="this.outerHTML='<svg class=&quot;w-full h-full&quot; viewBox=&quot;0 0 140 140&quot;><circle cx=&quot;70&quot; cy=&quot;70&quot; r=&quot;63&quot; fill=&quot;#1C1815&quot; fill-opacity=&quot;0.82&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;2&quot;/><circle cx=&quot;70&quot; cy=&quot;70&quot; r=&quot;56&quot; fill=&quot;none&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 3&quot;/><line x1=&quot;8&quot; y1=&quot;58&quot; x2=&quot;132&quot; y2=&quot;58&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><line x1=&quot;8&quot; y1=&quot;82&quot; x2=&quot;132&quot; y2=&quot;82&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><text x=&quot;70&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#C9923A&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; letter-spacing=&quot;2.2&quot;>SERODINO</text></svg>'"
         />
       </div>
 
@@ -424,16 +426,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
-          <!-- Tarjeta 1: 500 g -->
           <article class="reveal relative group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <img
-              src="assets/abeja-trepando.png"
-              alt=""
-              aria-hidden="true"
-              class="pointer-events-none hidden lg:block absolute -right-10 bottom-16 w-20 h-20 object-contain botanical-ink-light z-20 transition-transform duration-500 group-hover:-translate-y-2"
-              onerror="this.style.display='none'"
-            />
-
             <div class="relative rounded-2xl bg-[#EFE4CE] aspect-[4/3] sm:aspect-auto sm:h-72 flex items-center justify-center overflow-hidden mb-5">
               <span class="absolute top-3.5 right-3.5 z-10 w-14 h-14 rounded-full bg-honey text-waxDark font-bold text-xs flex flex-col items-center justify-center shadow-md border-2 border-[#FFFDF9]">
                 <span class="text-sm leading-none">500g</span>
@@ -446,29 +439,18 @@
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
               <div class="hidden w-full h-full flex items-center justify-center p-6">
-                <img
-                  src="assets/frasco-hexagonal.png"
-                  alt="Frasco Miel 500g"
-                  class="w-40 h-52 object-contain botanical-ink-light"
-                />
+                <img src="assets/frasco-hexagonal.png" alt="Frasco Miel 500g" class="w-40 h-52 object-contain botanical-ink-light" />
               </div>
             </div>
-            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">
-              Miel Pura de Monte · 500 g
-            </h3>
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Miel Pura de Monte · 500 g</h3>
             <p class="text-sm text-charcoal/75 leading-relaxed flex-1 mb-5">
-              Cosecha multifloral silvestre, notas herbales y aroma intenso. Sin pasteurizar ni mezclas industriales, ideal para tener siempre en la alacena.
+              Cosecha multifloral silvestre, notas herbales y aroma intenso. Sin pasteurizar ni mezclas industriales.
             </p>
-            <button
-              type="button"
-              data-product="500g"
-              class="open-modal inline-flex items-center gap-1.5 text-sm font-semibold text-caramel hover:text-wax transition-colors cursor-pointer w-fit"
-            >
+            <button type="button" data-product="500g" class="open-modal inline-flex items-center gap-1.5 text-sm font-semibold text-caramel hover:text-wax transition-colors cursor-pointer w-fit">
               Ver notas de cata <span class="group-hover:translate-x-1 transition-transform">→</span>
             </button>
           </article>
 
-          <!-- Tarjeta 2: 250 g -->
           <article class="reveal group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div class="relative rounded-2xl bg-[#EFE4CE] aspect-[4/3] sm:aspect-auto sm:h-72 flex items-center justify-center overflow-hidden mb-5">
               <span class="absolute top-3.5 right-3.5 z-10 w-14 h-14 rounded-full bg-forest text-cream font-bold text-xs flex flex-col items-center justify-center shadow-md border-2 border-[#FFFDF9]">
@@ -482,193 +464,54 @@
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
               <div class="hidden w-full h-full flex items-center justify-center p-6">
-                <img
-                  src="assets/frasco-hexagonal.png"
-                  alt="Frasco Miel 250g"
-                  class="w-36 h-44 object-contain botanical-ink-light"
-                />
+                <img src="assets/frasco-hexagonal.png" alt="Frasco Miel 250g" class="w-36 h-44 object-contain botanical-ink-light" />
               </div>
             </div>
-            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">
-              Miel Pura de Monte · 250 g
-            </h3>
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Miel Pura de Monte · 250 g</h3>
             <p class="text-sm text-charcoal/75 leading-relaxed flex-1 mb-5">
-              Formato práctico con toda la pureza del monte santafesino. Ideal para degustar, acompañar tablas de quesos o hacer un regalo artesanal.
+              Formato práctico con toda la pureza del monte santafesino. Ideal para degustar o regalar.
             </p>
-            <button
-              type="button"
-              data-product="250g"
-              class="open-modal inline-flex items-center gap-1.5 text-sm font-semibold text-caramel hover:text-wax transition-colors cursor-pointer w-fit"
-            >
+            <button type="button" data-product="250g" class="open-modal inline-flex items-center gap-1.5 text-sm font-semibold text-caramel hover:text-wax transition-colors cursor-pointer w-fit">
               Ver notas de cata <span class="group-hover:translate-x-1 transition-transform">→</span>
             </button>
           </article>
-        </div>
-
-        <div class="mt-14 relative bg-wax text-cream rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-xs sm:text-sm border border-honey/35 shadow-md reveal">
-          <img
-            src="assets/cuchara-mielera.png"
-            alt=""
-            aria-hidden="true"
-            class="w-8 h-8 object-contain botanical-ink-dark shrink-0"
-            onerror="this.style.display='none'"
-          />
-          <span>
-            <strong class="text-honeyBright">Pedidos directos por WhatsApp</strong> · Entregas y puntos de retiro en Rosario y Serodino · <span class="text-cream/70">No es tienda automatizada</span>
-          </span>
         </div>
       </div>
     </section>
 
     <!-- 4. EL ORIGEN -->
     <section id="origen" class="relative bg-wax-texture py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-honey/25">
-      <img
-        src="assets/abeja-flor.png"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none hidden lg:block absolute bottom-6 right-8 w-36 xl:w-44 opacity-85 botanical-ink-dark select-none"
-        onerror="this.style.display='none'"
-      />
-
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center lg:text-left mb-12 reveal">
-          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-honeyBright mb-2">
-            El Origen
-          </span>
-          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-cream">
-            De la colmena al frasco
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          <div class="lg:col-span-6 relative pb-12 sm:pb-16 reveal">
-            <div class="bg-[#F5EFE2] p-3.5 pb-6 rounded-xl shadow-2xl border border-caramel/25 -rotate-2 max-w-md mx-auto lg:mx-0">
-              <div class="rounded-lg overflow-hidden bg-[#2E3A28] h-64 sm:h-72">
-                <img
-                  src="assets/juan-mauro-apiario.jpg"
-                  alt="Juan y Mauro en el apiario de Serodino, Santa Fe"
-                  class="w-full h-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                />
-                <div class="hidden w-full h-full flex items-center justify-center bg-[#FAF4E8] p-6">
-                  <img
-                    src="assets/rama-carinata.png"
-                    alt="Flora de Carinata en Serodino"
-                    class="w-40 h-40 object-contain botanical-ink-light"
-                  />
-                </div>
-              </div>
-              <p class="mt-3 text-center font-serif italic text-sm text-charcoal/85">
-                Juan &amp; Mauro — Revisión de medias alzas en Serodino
-              </p>
-            </div>
-
-            <div class="bg-[#F5EFE2] p-2.5 pb-4 rounded-xl shadow-2xl border border-caramel/25 rotate-3 w-48 sm:w-56 absolute -bottom-2 right-2 sm:right-6 lg:right-0">
-              <div class="rounded-lg overflow-hidden bg-[#FAF4E8] h-28 sm:h-32 flex items-center justify-center p-2">
-                <img
-                  src="assets/abeja-panal.png"
-                  alt="Panal artesanal"
-                  class="w-full h-full object-contain botanical-ink-light"
-                  onerror="this.style.display='none'"
-                />
-              </div>
-              <p class="mt-2 text-center text-[11px] font-medium text-charcoal/80">
-                Filtrado artesanal en tamiz
-              </p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 reveal">
-            <div class="relative bg-waxLight/95 border border-honey/30 rounded-3xl p-7 sm:p-10 shadow-xl">
-              <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-honeyBright mb-3">
-                <span class="w-2 h-2 rounded-full bg-honeyBright"></span>
-                Productores Locales
-              </span>
-              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-cream mb-4">
-                Juan &amp; Mauro · Apicultores
-              </h3>
-              <p class="text-cream/80 text-sm sm:text-base leading-relaxed mb-4">
-                En los montes de <strong class="text-cream">Serodino, Santa Fe</strong>, trabajamos de forma artesanal cuidando cada colmena y el entorno natural que las rodea. Nos ocupamos personalmente de toda la trazabilidad: desde la verificación y recolección de medias alzas hasta el filtrado manual por tamiz en frío.
-              </p>
-              <p class="text-cream/75 text-sm sm:text-base leading-relaxed mb-8">
-                Sin intermediarios ni procesos industriales, acercamos a <strong class="text-cream">Rosario</strong> y la región una miel viva, honesta y con la identidad propia de nuestra flora local.
-              </p>
-
-              <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-honey/20">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest/35 border border-forest text-cream text-xs sm:text-sm font-medium">
-                  <span>📍</span>
-                  <span>Serodino · A 50 km de Rosario</span>
-                </div>
-                <div class="inline-flex items-center gap-2.5 text-honeyBright text-xs font-semibold uppercase tracking-widest border border-honey/50 rounded-full px-4 py-2">
-                  <span>✦</span>
-                  <span>Cosecha Local</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="max-w-5xl mx-auto reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-honeyBright mb-2">El Origen</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-cream mb-6">De la colmena al frasco</h2>
+        <div class="bg-waxLight/95 border border-honey/30 rounded-3xl p-7 sm:p-10 shadow-xl">
+          <h3 class="font-serif font-bold text-2xl sm:text-3xl text-cream mb-3">Juan &amp; Mauro · Apicultores</h3>
+          <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+            En los montes de <strong class="text-cream">Serodino, Santa Fe</strong>, trabajamos de forma artesanal cuidando cada colmena y su entorno natural. Entregas y puntos de retiro en Serodino y Rosario.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 5. ¿SABÍAS QUÉ? • SABERES DE LA COLMENA -->
+    <!-- 5. SABERES DE LA COLMENA -->
     <section id="saberes" class="relative bg-amber-banner py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
       <div class="relative z-10 max-w-4xl mx-auto text-center reveal">
         <h2 class="font-serif font-bold text-3xl sm:text-4xl text-cream mb-10 drop-shadow-sm">
           ¿Sabías qué? <span class="text-cream/70">•</span> Saberes de la Colmena
         </h2>
-
         <div class="flex items-center justify-center gap-3 sm:gap-5">
-          <button
-            id="prevFactBtn"
-            type="button"
-            aria-label="Curiosidad anterior"
-            class="w-11 h-11 rounded-full bg-cream/90 hover:bg-cream text-waxDark font-bold text-lg shadow-md flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
-          >
-            &lt;
-          </button>
-
-          <div class="w-full max-w-2xl bg-cream text-charcoal rounded-3xl p-6 sm:p-8 shadow-2xl border border-caramel/20 text-left flex flex-col sm:flex-row items-center gap-6 min-h-[180px]">
-            <div class="w-24 h-24 rounded-2xl bg-creamSoft border border-caramel/20 flex items-center justify-center shrink-0 p-2">
-              <img
-                src="assets/abeja-panal.png"
-                alt="Abeja sobre panal"
-                class="w-full h-full object-contain botanical-ink-light"
-                onerror="this.style.display='none'"
-              />
-            </div>
-
-            <div class="flex-1 text-center sm:text-left">
-              <p id="factNumber" class="text-xs font-bold uppercase tracking-widest text-caramel mb-1.5">
-                Dato #01
-              </p>
-              <h3 id="factTitle" class="font-serif font-bold text-xl text-charcoal mb-2 fact-transition">
-                Cargando...
-              </h3>
-              <p id="factBody" class="text-sm sm:text-base text-charcoal/80 leading-relaxed fact-transition">
-                ...
-              </p>
-            </div>
+          <button id="prevFactBtn" type="button" aria-label="Curiosidad anterior" class="w-11 h-11 rounded-full bg-cream/90 hover:bg-cream text-waxDark font-bold text-lg shadow-md flex items-center justify-center shrink-0 cursor-pointer">&lt;</button>
+          <div class="w-full max-w-2xl bg-cream text-charcoal rounded-3xl p-6 sm:p-8 shadow-2xl border border-caramel/20 text-left min-h-[150px]">
+            <p id="factNumber" class="text-xs font-bold uppercase tracking-widest text-caramel mb-1.5">Dato #01</p>
+            <h3 id="factTitle" class="font-serif font-bold text-xl text-charcoal mb-2 fact-transition">Cargando...</h3>
+            <p id="factBody" class="text-sm sm:text-base text-charcoal/80 leading-relaxed fact-transition">...</p>
           </div>
-
-          <button
-            id="nextFactBtn"
-            type="button"
-            aria-label="Siguiente curiosidad"
-            class="w-11 h-11 rounded-full bg-cream/90 hover:bg-cream text-waxDark font-bold text-lg shadow-md flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
-          >
-            &gt;
-          </button>
+          <button id="nextFactBtn" type="button" aria-label="Siguiente curiosidad" class="w-11 h-11 rounded-full bg-cream/90 hover:bg-cream text-waxDark font-bold text-lg shadow-md flex items-center justify-center shrink-0 cursor-pointer">&gt;</button>
         </div>
-
-        <div class="mt-8 flex flex-col items-center gap-4">
-          <button
-            id="randomFactBtn"
-            type="button"
-            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-waxDark hover:bg-wax text-cream text-sm font-semibold shadow-md transition-colors cursor-pointer"
-          >
+        <div class="mt-8">
+          <button id="randomFactBtn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-waxDark hover:bg-wax text-cream text-sm font-semibold shadow-md cursor-pointer">
             <span>+</span> Ver otra curiosidad
           </button>
-          <div id="factDots" class="flex items-center justify-center gap-2" aria-label="Indicador de curiosidades"></div>
         </div>
       </div>
     </section>
@@ -676,101 +519,31 @@
 
   <!-- 6. FOOTER -->
   <footer id="contacto" class="bg-waxDark text-cream py-14 px-4 sm:px-6 text-center border-t border-honey/25">
-    <div class="max-w-4xl mx-auto space-y-3">
-      <p class="font-serif font-bold text-xl sm:text-2xl tracking-wide text-honeyBright">
-        APÍCOLA JyM — Miel Pura de Monte
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-cream/80">
-        <span>Serodino &amp; Rosario, Santa Fe, Argentina</span>
-        <span class="text-honey/50">·</span>
-        <a
-          href="https://www.instagram.com/apicolajym_2023"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-honeyBright transition-colors font-medium"
-        >
-          @apicolajym_2023
-        </a>
-        <span class="text-honey/50">·</span>
-        <a
-          href="https://www.instagram.com/apicolajym_2023"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-honeyBright transition-colors font-medium"
-        >
-          WhatsApp
-        </a>
-      </div>
-      <p class="text-xs text-cream/55 pt-3">
-        Cosechado con respeto por las abejas y la biodiversidad local. © 2026 ApícolaJyM.
-      </p>
-    </div>
+    <p class="font-serif font-bold text-xl sm:text-2xl tracking-wide text-honeyBright mb-2">APÍCOLA JyM — Miel Pura de Monte</p>
+    <p class="text-sm text-cream/80">Serodino &amp; Rosario, Santa Fe, Argentina · @apicolajym_2023</p>
   </footer>
 
-  <!-- MODAL INFORMATIVO -->
-  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- MODAL -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-waxDark/80 backdrop-blur-sm"></div>
     <div class="modal-panel relative z-10 w-full max-w-lg bg-cream text-charcoal rounded-3xl p-7 sm:p-8 shadow-2xl border border-honey/40">
-      <button
-        id="closeModalBtn"
-        type="button"
-        aria-label="Cerrar ventana"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-creamSoft hover:bg-honey/25 text-charcoal flex items-center justify-center font-bold transition-colors cursor-pointer"
-      >
-        ✕
-      </button>
-      <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-honey text-waxDark text-xs font-bold uppercase tracking-wider mb-3">
-        Cosecha Artesanal
-      </span>
+      <button id="closeModalBtn" type="button" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-creamSoft text-charcoal flex items-center justify-center font-bold cursor-pointer">✕</button>
+      <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-honey text-waxDark text-xs font-bold uppercase tracking-wider mb-3"></span>
       <h3 id="modalTitle" class="font-serif font-bold text-2xl text-charcoal mb-2"></h3>
       <p id="modalDesc" class="text-sm text-charcoal/80 leading-relaxed mb-5"></p>
       <div class="bg-creamSoft rounded-2xl p-4 space-y-2 text-sm border border-caramel/15 mb-6">
-        <div class="flex justify-between gap-4">
-          <span class="text-charcoal/65 font-medium">Origen</span>
-          <span id="modalOrigin" class="font-semibold text-charcoal text-right"></span>
-        </div>
-        <div class="flex justify-between gap-4">
-          <span class="text-charcoal/65 font-medium">Notas de cata</span>
-          <span id="modalNotes" class="font-semibold text-charcoal text-right"></span>
-        </div>
-        <div class="flex justify-between gap-4">
-          <span class="text-charcoal/65 font-medium">Proceso</span>
-          <span class="font-semibold text-forest text-right">Filtrado en tamiz en frío</span>
-        </div>
+        <div class="flex justify-between gap-4"><span class="text-charcoal/65 font-medium">Origen</span><span id="modalOrigin" class="font-semibold text-charcoal"></span></div>
+        <div class="flex justify-between gap-4"><span class="text-charcoal/65 font-medium">Notas de cata</span><span id="modalNotes" class="font-semibold text-charcoal"></span></div>
       </div>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a
-          href="https://www.instagram.com/apicolajym_2023"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex-1 inline-flex items-center justify-center px-5 py-3 rounded-full bg-wax hover:bg-caramel text-cream text-sm font-semibold transition-colors"
-        >
-          Consultar por Instagram / WhatsApp
-        </a>
-        <button
-          id="closeModalBtn2"
-          type="button"
-          class="px-5 py-3 rounded-full border border-caramel/35 hover:bg-creamSoft text-charcoal text-sm font-medium transition-colors cursor-pointer"
-        >
-          Cerrar
-        </button>
-      </div>
+      <button id="closeModalBtn2" type="button" class="w-full py-3 rounded-full bg-wax text-cream text-sm font-semibold cursor-pointer">Cerrar</button>
     </div>
   </div>
 
-  <!-- JAVASCRIPT -->
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('shadow-lg', window.scrollY > 12);
-    }, { passive: true });
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
     const serodinoSeal = document.getElementById('serodinoSeal');
@@ -779,8 +552,7 @@
 
     function updateSealReveal(scrollY) {
       if (!serodinoSeal) return;
-      const shouldShow = prefersReducedMotion || scrollY > 40;
-      serodinoSeal.classList.toggle('is-visible', shouldShow);
+      serodinoSeal.classList.toggle('is-visible', prefersReducedMotion || scrollY > 40);
     }
 
     function animateBees() {
@@ -795,8 +567,10 @@
         const rot = parseFloat(bee.dataset.rot || '20');
         const factorX = isCompact ? 0.25 : 0.58;
         const factorY = isCompact ? 0.18 : 0.36;
-        const tx = y * dx * factorX;
-        const ty = y * dy * factorY;
+        const maxShiftX = isCompact ? 28 : 64;
+        const maxShiftY = isCompact ? 24 : 52;
+        const tx = Math.max(-maxShiftX, Math.min(maxShiftX, y * dx * factorX));
+        const ty = Math.max(-maxShiftY, Math.min(maxShiftY, y * dy * factorY));
         const r = progress * rot * (isCompact ? 0.5 : 1);
         const baseOpacity = isCompact ? 0.72 : 1;
         const opacity = Math.max(0, baseOpacity * (1 - progress * 1.15));
@@ -809,162 +583,67 @@
     }
 
     function scheduleBeeAnimation() {
-      if (scrollRafId === null) {
-        scrollRafId = window.requestAnimationFrame(animateBees);
-      }
+      if (scrollRafId === null) scrollRafId = window.requestAnimationFrame(animateBees);
     }
 
     window.addEventListener('scroll', scheduleBeeAnimation, { passive: true });
     window.addEventListener('resize', scheduleBeeAnimation, { passive: true });
     window.addEventListener('load', animateBees);
 
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
     const productDetails = {
-      '500g': {
-        badge: '500 g · Frasco de vidrio',
-        title: 'Miel Pura de Monte · 500 g',
-        desc: 'Cosecha multifloral silvestre de los montes de Serodino. Conserva intactos el polen, las enzimas y el aroma profundo del campo santafesino.',
-        origin: 'Serodino, Santa Fe',
-        notes: 'Herbales, florales y final cálido',
-      },
-      '250g': {
-        badge: '250 g · Formato degustación',
-        title: 'Miel Pura de Monte · 250 g',
-        desc: 'Presentación práctica con la misma miel cruda y trazable del monte. Ideal para probar nuestra cosecha, compartir en la mesa o regalar.',
-        origin: 'Serodino, Santa Fe',
-        notes: 'Suave, aromática y persistente',
-      },
+      '500g': { badge: '500 g · Frasco de vidrio', title: 'Miel Pura de Monte · 500 g', desc: 'Cosecha multifloral silvestre de los montes de Serodino.', origin: 'Serodino, Santa Fe', notes: 'Herbales, florales y final cálido' },
+      '250g': { badge: '250 g · Formato degustación', title: 'Miel Pura de Monte · 250 g', desc: 'Presentación práctica con la misma miel cruda y trazable.', origin: 'Serodino, Santa Fe', notes: 'Suave, aromática y persistente' },
     };
 
     const modal = document.getElementById('productModal');
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const closeModalBtn2 = document.getElementById('closeModalBtn2');
-
-    function openProductModal(key) {
-      const info = productDetails[key];
-      if (!info) return;
-      document.getElementById('modalBadge').textContent = info.badge;
-      document.getElementById('modalTitle').textContent = info.title;
-      document.getElementById('modalDesc').textContent = info.desc;
-      document.getElementById('modalOrigin').textContent = info.origin;
-      document.getElementById('modalNotes').textContent = info.notes;
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeProductModal() {
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
+    function closeModal() { modal.classList.add('hidden'); document.body.style.overflow = ''; }
     document.querySelectorAll('.open-modal').forEach((btn) => {
-      btn.addEventListener('click', () => openProductModal(btn.dataset.product));
+      btn.addEventListener('click', () => {
+        const info = productDetails[btn.dataset.product];
+        if (!info) return;
+        document.getElementById('modalBadge').textContent = info.badge;
+        document.getElementById('modalTitle').textContent = info.title;
+        document.getElementById('modalDesc').textContent = info.desc;
+        document.getElementById('modalOrigin').textContent = info.origin;
+        document.getElementById('modalNotes').textContent = info.notes;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
     });
-    modalBackdrop.addEventListener('click', closeProductModal);
-    closeModalBtn.addEventListener('click', closeProductModal);
-    closeModalBtn2.addEventListener('click', closeProductModal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProductModal();
-    });
+    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('closeModalBtn2').addEventListener('click', closeModal);
 
     const facts = [
-      {
-        title: 'Cristalización natural',
-        body: 'Que la miel se cristalice no es un defecto: es un proceso físico natural y la mejor señal de pureza. Para volverla líquida, ponela a baño María suave por debajo de los 40°C para cuidar sus enzimas.',
-      },
-      {
-        title: 'Polinización en cultivos de Carinata',
-        body: 'Las abejas visitan cultivos invernales como la Carinata en busca de polen y néctar, lo que enriquece el sabor de la miel y aumenta naturalmente el rinde del campo.',
-      },
-      {
-        title: 'Trabajo en equipo perfecto',
-        body: 'Una sola colmena puede albergar entre 30.000 y 60.000 abejas coordinadas. Para llenar un solo frasco de 500g visitan alrededor de dos millones de flores.',
-      },
-      {
-        title: 'Miel pura vs. adulterada',
-        body: 'La miel cruda y sin pasteurizar conserva sus antioxidantes, aroma y polen real. Una miel que nunca cristaliza con el frío suele haber sido sobrecalentada o mezclada.',
-      },
-      {
-        title: 'Más que miel: cera, jalea y propóleo',
-        body: 'Además de miel, las abejas producen cera para construir sus celdas hexagonales, jalea real para la reina y propóleo, un escudo natural para proteger la colmena.',
-      },
-      {
-        title: 'Un alimento que no vence',
-        body: 'Gracias a su baja humedad y acidez natural, la miel pura bien cerrada en un frasco de vidrio conserva sus propiedades intactas durante años.',
-      },
+      { title: 'Cristalización natural', body: 'Que la miel se cristalice es señal de pureza. Para volverla líquida, usá baño María suave por debajo de los 40°C.' },
+      { title: 'Polinización en cultivos de Carinata', body: 'Las abejas enriquecen el sabor de la miel y aumentan naturalmente el rinde del campo.' },
+      { title: 'Trabajo en equipo perfecto', body: 'Para llenar un frasco de 500 g las abejas visitan alrededor de dos millones de flores.' },
     ];
-
+    let factIndex = 0;
     const factNumber = document.getElementById('factNumber');
     const factTitle = document.getElementById('factTitle');
     const factBody = document.getElementById('factBody');
-    const factDots = document.getElementById('factDots');
-    let currentIndex = Math.floor(Math.random() * facts.length);
 
-    function renderDots() {
-      factDots.innerHTML = '';
-      facts.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', `Ver curiosidad ${i + 1}`);
-        dot.className =
-          i === currentIndex
-            ? 'w-7 h-2.5 rounded-full bg-cream transition-all cursor-pointer'
-            : 'w-2.5 h-2.5 rounded-full bg-cream/40 hover:bg-cream/70 transition-all cursor-pointer';
-        dot.addEventListener('click', () => goToFact(i));
-        factDots.appendChild(dot);
-      });
+    function renderFact(idx) {
+      factIndex = (idx + facts.length) % facts.length;
+      factNumber.textContent = `Dato #0${factIndex + 1}`;
+      factTitle.textContent = facts[factIndex].title;
+      factBody.textContent = facts[factIndex].body;
     }
-
-    function goToFact(newIndex, animate = true) {
-      currentIndex = (newIndex + facts.length) % facts.length;
-      const item = facts[currentIndex];
-
-      if (!animate) {
-        factNumber.textContent = `Dato #0${currentIndex + 1}`;
-        factTitle.textContent = item.title;
-        factBody.textContent = item.body;
-        renderDots();
-        return;
-      }
-
-      factTitle.classList.add('is-changing');
-      factBody.classList.add('is-changing');
-      setTimeout(() => {
-        factNumber.textContent = `Dato #0${currentIndex + 1}`;
-        factTitle.textContent = item.title;
-        factBody.textContent = item.body;
-        factTitle.classList.remove('is-changing');
-        factBody.classList.remove('is-changing');
-        renderDots();
-      }, 240);
-    }
-
-    function pickAnotherRandom() {
-      let next;
-      do {
-        next = Math.floor(Math.random() * facts.length);
-      } while (next === currentIndex && facts.length > 1);
-      goToFact(next, true);
-    }
-
-    goToFact(currentIndex, false);
-    document.getElementById('prevFactBtn').addEventListener('click', () => goToFact(currentIndex - 1));
-    document.getElementById('nextFactBtn').addEventListener('click', () => goToFact(currentIndex + 1));
-    document.getElementById('randomFactBtn').addEventListener('click', pickAnotherRandom);
+    renderFact(0);
+    document.getElementById('prevFactBtn').addEventListener('click', () => renderFact(factIndex - 1));
+    document.getElementById('nextFactBtn').addEventListener('click', () => renderFact(factIndex + 1));
+    document.getElementById('randomFactBtn').addEventListener('click', () => renderFact(factIndex + 1));
   </script>
 </body>
 </html>
