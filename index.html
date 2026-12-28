@@ -154,30 +154,29 @@
       transform-origin: center;
       will-change: transform;
     }
-
-    /* Transición fluida para abejas reactivas al scroll */
-    .scroll-bee {
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s linear;
-      will-change: transform, opacity;
+    /* Rotación del sello impulsada por scroll */
+    .seal-spin {
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Sello de Serodino: sin giro, inclinación fija (-10deg) y aparición al bajar */
-    .hero-seal-reveal {
+    .seal-reveal {
       opacity: 0;
       transform: translate3d(0, 18px, 0) rotate(-10deg) scale(0.96);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
-    .hero-seal-reveal.is-visible {
+    .seal-reveal.is-visible {
       opacity: 0.96;
       transform: translate3d(0, 0, 0) rotate(-10deg) scale(1);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .bee-float-1, .bee-float-2 { animation: none; }
-      .scroll-bee, .hero-seal-reveal { transition: none; }
-      .hero-seal-reveal { opacity: 0.96; transform: rotate(-10deg); }
+      .scroll-bee, .seal-spin { transition: none; }
+      .scroll-bee, .seal-reveal { transition: none; opacity: 0.96; transform: rotate(-10deg); }
     }
 
     /* Reveal al hacer scroll */
@@ -261,7 +260,7 @@
 
   <main>
     <!-- 2. HERO (FONDO OSCURO DE CERA + GOTEO LATERAL + BOTÁNICA + ABEJAS PARALLAX) -->
-    <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[540px] sm:min-h-[610px] flex items-center pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-honey/25">
+    <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[540px] sm:min-h-[610px] flex flex-col justify-center pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-honey/25">
       <!-- Goteo lateral izquierdo y derecho (deja el centro libre para el H1) -->
       <img
         src="assets/goteo-miel.png"
@@ -343,52 +342,33 @@
       </div>
 
       <!-- Sello circular decorativo -->
+      <div class="pointer-events-none hidden lg:flex absolute right-[12%] bottom-[16%] w-28 h-28 items-center justify-center z-10 opacity-90">
+        <svg id="serodinoSeal" class="w-full h-full seal-spin" viewBox="0 0 120 120">
+          <defs>
+            <path id="sealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="#1C1815" fill-opacity="0.7" stroke="#E59A1A" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text fill="#F2B705" font-size="9.3" font-weight="600" letter-spacing="1.7">
+            <textPath href="#sealPath">SERODINO · SANTA FE · COSECHA ARTESANAL · </textPath>
+          </text>
+        </svg>
+        <span class="absolute text-honeyBright text-lg">✦</span>
+      </div>
+
+      <!-- Sello nuevo de Serodino (sin giro, inclinación fija y aparición al bajar) -->
       <div
         id="serodinoSeal"
-        class="hero-seal-reveal pointer-events-none hidden lg:flex absolute right-[11%] bottom-[15%] w-32 h-32 items-center justify-center z-10"
-      >
-        <img
-          src="assets/sello-serodino.png"
-          alt=""
-          aria-hidden="true"
-          class="w-full h-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.6)]"
-          onerror="this.classList.add('hidden'); document.getElementById('serodinoSealFallback').classList.remove('hidden');"
-        />
-        <svg
-          id="serodinoSealFallback"
-          class="hidden w-full h-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.6)]"
-          viewBox="0 0 240 240"
-          aria-hidden="true"
-        >
-          <defs>
-            <path id="heroTopArc" d="M 30, 120 A 90, 90 0 0, 1 210, 120" />
-            <path id="heroBottomArc" d="M 28, 126 A 92, 92 0 0, 0 212, 126" />
-            <mask id="heroBandMask">
-              <rect x="0" y="0" width="240" height="240" fill="white" />
-              <rect x="4" y="99" width="232" height="42" rx="2" fill="black" />
-            </mask>
-          </defs>
-          <g mask="url(#heroBandMask)">
-            <circle cx="120" cy="120" r="108" fill="none" stroke="#C9923A" stroke-width="3" />
-            <circle cx="120" cy="120" r="101" fill="none" stroke="#C9923A" stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity="0.82" />
-            <circle cx="120" cy="120" r="67" fill="none" stroke="#C9923A" stroke-width="1.4" opacity="0.72" />
-            <text fill="#C9923A" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700" letter-spacing="3">
-              <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">APÍCOLA JYM</textPath>
-            </text>
-      <!-- Sello de Serodino (sin giro, inclinación fija y reveal al bajar) -->
-      <div
-        id="serodinoStamp"
-        class="hero-seal-reveal pointer-events-none hidden md:flex absolute right-[5%] lg:right-[10%] bottom-[12%] w-28 h-28 lg:w-32 lg:h-32 items-center justify-center z-30"
+        class="seal-reveal pointer-events-none hidden lg:flex absolute right-[10%] bottom-[14%] w-32 h-32 items-center justify-center z-20"
       >
         <img
           src="assets/sello-serodino.png"
           alt="Sello de Serodino"
-          class="w-full h-full object-contain rounded-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]"
+          class="w-full h-full object-contain rounded-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]"
         />
       </div>
 
       <!-- Contenido Principal -->
-      <div class="relative z-30 w-full max-w-3xl mx-auto px-4 sm:px-6 text-center opacity-100">
+      <div class="relative z-30 w-full max-w-3xl mx-auto px-4 sm:px-6 text-center opacity-100 shrink-0">
         <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.35em] text-honeyBright mb-3">
           Apícola JyM
         </p>
@@ -807,17 +787,14 @@
     }, { passive: true });
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
-    const serodinoStamp = document.getElementById('serodinoStamp');
+    const serodinoSeal = document.getElementById('serodinoSeal');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollRafId = null;
-    let stampRevealed = prefersReducedMotion;
 
-    function updateStampReveal(scrollY) {
-      if (!serodinoStamp) return;
-      if (prefersReducedMotion || scrollY > 40) {
-        stampRevealed = true;
-      }
-      serodinoStamp.classList.toggle('is-visible', stampRevealed);
+    function updateSealReveal(scrollY) {
+      if (!serodinoSeal) return;
+      const shouldShow = prefersReducedMotion || scrollY > 40;
+      serodinoSeal.classList.toggle('is-visible', shouldShow);
     }
 
     function animateBees() {
@@ -842,7 +819,11 @@
         bee.style.opacity = opacity.toFixed(3);
       });
 
-      updateStampReveal(y);
+      if (serodinoSeal && !prefersReducedMotion) {
+        const sealAngle = y * 0.24;
+        serodinoSeal.style.transform = `rotate(${sealAngle.toFixed(2)}deg)`;
+      }
+      updateSealReveal(y);
     }
 
     function scheduleBeeAnimation() {
