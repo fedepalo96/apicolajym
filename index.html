@@ -55,7 +55,7 @@
       width: 100%;
       pointer-events: none;
       z-index: 2;
-      max-height: 215px;
+      max-height: 112px;
       object-fit: cover;
       object-position: top center;
       -webkit-mask-image:
@@ -67,6 +67,12 @@
         radial-gradient(ellipse 72% 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 1) 78%);
       mask-composite: intersect;
       filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    @media (min-width: 640px) {
+      .hero-drip-overlay {
+        max-height: 215px;
+      }
     }
 
     /* Patrón hexagonal de panal sutil para la sección crema */
@@ -90,6 +96,12 @@
       filter: brightness(1.32) contrast(1.08) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
     }
 
+    @media (max-width: 767px) {
+      .botanical-ink-dark {
+        filter: brightness(1.24) contrast(1.04);
+      }
+    }
+
     /* Animación suave de flotación para abejas en reposo */
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -101,8 +113,33 @@
       50% { transform: translateY(8px) rotate(-4deg); }
     }
 
-    .bee-float-1 { animation: floatSoft 3.8s ease-in-out infinite; }
-    .bee-float-2 { animation: floatSoftAlt 4.4s ease-in-out infinite; }
+    /* Oscilación orgánica tipo vuelo suspendido (micro-vibración + deriva en el lugar) */
+    @keyframes beeHoverA {
+      0%   { transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1); }
+      22%  { transform: translate3d(3px, -5px, 0) rotate(2.4deg) scale(1.02); }
+      48%  { transform: translate3d(-2.5px, 2px, 0) rotate(-3.2deg) scale(0.99); }
+      74%  { transform: translate3d(2px, -3.5px, 0) rotate(1.8deg) scale(1.015); }
+      100% { transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1); }
+    }
+
+    @keyframes beeHoverB {
+      0%   { transform: translate3d(0px, 0px, 0) rotate(2deg) scale(1); }
+      28%  { transform: translate3d(-3.5px, 4.5px, 0) rotate(-2.8deg) scale(1.015); }
+      56%  { transform: translate3d(3px, -3px, 0) rotate(3.4deg) scale(0.99); }
+      82%  { transform: translate3d(-1.5px, 2.5px, 0) rotate(-1.6deg) scale(1.02); }
+      100% { transform: translate3d(0px, 0px, 0) rotate(2deg) scale(1); }
+    }
+
+    .bee-float-1 {
+      animation: beeHoverA 2.2s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .bee-float-2 {
+      animation: beeHoverB 2.65s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
 
     /* Transición fluida para abejas reactivas al scroll */
     .scroll-bee {
@@ -110,13 +147,15 @@
       will-change: transform, opacity;
     }
 
-    /* Rotación sutil para sello circular */
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    /* Rotación del sello impulsada por scroll (con fallback suave) */
     .seal-spin {
-      animation: slowSpin 38s linear infinite;
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bee-float-1, .bee-float-2 { animation: none; }
+      .scroll-bee, .seal-spin { transition: none; }
     }
 
     /* Reveal al hacer scroll */
@@ -218,7 +257,7 @@
             src="assets/abeja-cenital.png"
             alt=""
             aria-hidden="true"
-            class="w-14 h-14 sm:w-20 sm:h-20 object-contain botanical-ink-dark rotate-12"
+            class="w-11 h-11 sm:w-20 sm:h-20 object-contain botanical-ink-dark rotate-12 opacity-65 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
@@ -231,7 +270,7 @@
             src="assets/abeja-vuelo.png"
             alt=""
             aria-hidden="true"
-            class="w-16 h-16 sm:w-24 sm:h-24 object-contain botanical-ink-dark"
+            class="w-12 h-12 sm:w-24 sm:h-24 object-contain botanical-ink-dark opacity-65 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
@@ -252,7 +291,7 @@
 
       <!-- Sello circular decorativo -->
       <div class="pointer-events-none hidden lg:flex absolute right-[7%] bottom-[10%] w-24 h-24 items-center justify-center z-10 opacity-80">
-        <svg class="w-full h-full seal-spin" viewBox="0 0 120 120">
+        <svg id="serodinoSeal" class="w-full h-full seal-spin" viewBox="0 0 120 120">
           <defs>
             <path id="sealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
           </defs>
@@ -343,11 +382,11 @@
               src="assets/abeja-trepando.png"
               alt=""
               aria-hidden="true"
-              class="pointer-events-none hidden sm:block absolute -right-10 bottom-16 w-20 h-20 object-contain botanical-ink-light z-20 transition-transform duration-500 group-hover:-translate-y-2"
+              class="pointer-events-none hidden lg:block absolute -right-10 bottom-16 w-20 h-20 object-contain botanical-ink-light z-20 transition-transform duration-500 group-hover:-translate-y-2"
               onerror="this.style.display='none'"
             />
 
-            <div class="relative rounded-2xl bg-[#EFE4CE] h-72 flex items-center justify-center overflow-hidden mb-5">
+            <div class="relative rounded-2xl bg-[#EFE4CE] aspect-[4/3] sm:aspect-auto sm:h-72 flex items-center justify-center overflow-hidden mb-5">
               <span class="absolute top-3.5 right-3.5 z-10 w-14 h-14 rounded-full bg-honey text-waxDark font-bold text-xs flex flex-col items-center justify-center shadow-md border-2 border-[#FFFDF9]">
                 <span class="text-sm leading-none">500g</span>
                 <span class="text-[9px] uppercase tracking-wider opacity-80">Frasco</span>
@@ -384,7 +423,7 @@
 
           <!-- Tarjeta 2: 250 g -->
           <article class="reveal group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <div class="relative rounded-2xl bg-[#EFE4CE] h-72 flex items-center justify-center overflow-hidden mb-5">
+            <div class="relative rounded-2xl bg-[#EFE4CE] aspect-[4/3] sm:aspect-auto sm:h-72 flex items-center justify-center overflow-hidden mb-5">
               <span class="absolute top-3.5 right-3.5 z-10 w-14 h-14 rounded-full bg-forest text-cream font-bold text-xs flex flex-col items-center justify-center shadow-md border-2 border-[#FFFDF9]">
                 <span class="text-sm leading-none">250g</span>
                 <span class="text-[9px] uppercase tracking-wider opacity-85">Frasco</span>
@@ -694,24 +733,47 @@
     }, { passive: true });
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
+    const serodinoSeal = document.getElementById('serodinoSeal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollRafId = null;
+
     function animateBees() {
+      scrollRafId = null;
       const y = window.scrollY;
+      const isCompact = window.innerWidth < 640;
       const progress = Math.min(y / 440, 1);
 
       scrollBees.forEach((bee) => {
         const dx = parseFloat(bee.dataset.dx || '1');
         const dy = parseFloat(bee.dataset.dy || '-1');
         const rot = parseFloat(bee.dataset.rot || '20');
-        const tx = y * dx * 0.58;
-        const ty = y * dy * 0.36;
-        const r = progress * rot;
-        const opacity = Math.max(0, 1 - progress * 1.15);
+        const factorX = isCompact ? 0.25 : 0.58;
+        const factorY = isCompact ? 0.18 : 0.36;
+        const tx = y * dx * factorX;
+        const ty = y * dy * factorY;
+        const r = progress * rot * (isCompact ? 0.5 : 1);
+        const baseOpacity = isCompact ? 0.65 : 1;
+        const opacity = Math.max(0, baseOpacity * (1 - progress * 1.15));
 
         bee.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${r}deg)`;
         bee.style.opacity = opacity.toFixed(3);
       });
+
+      // Rotación continua y reactiva al scroll para el sello de Serodino
+      if (serodinoSeal && !prefersReducedMotion) {
+        const sealAngle = y * 0.24;
+        serodinoSeal.style.transform = `rotate(${sealAngle.toFixed(2)}deg)`;
+      }
     }
-    window.addEventListener('scroll', animateBees, { passive: true });
+
+    function scheduleBeeAnimation() {
+      if (scrollRafId === null) {
+        scrollRafId = window.requestAnimationFrame(animateBees);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleBeeAnimation, { passive: true });
+    window.addEventListener('resize', scheduleBeeAnimation, { passive: true });
     window.addEventListener('load', animateBees);
 
     const revealEls = document.querySelectorAll('.reveal');
