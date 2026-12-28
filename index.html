@@ -341,20 +341,6 @@
         </div>
       </div>
 
-      <!-- Sello circular decorativo -->
-      <div class="pointer-events-none hidden lg:flex absolute right-[12%] bottom-[16%] w-28 h-28 items-center justify-center z-10 opacity-90">
-        <svg id="serodinoSeal" class="w-full h-full seal-spin" viewBox="0 0 120 120">
-          <defs>
-            <path id="sealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
-          </defs>
-          <circle cx="60" cy="60" r="54" fill="#1C1815" fill-opacity="0.7" stroke="#E59A1A" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <text fill="#F2B705" font-size="9.3" font-weight="600" letter-spacing="1.7">
-            <textPath href="#sealPath">SERODINO · SANTA FE · COSECHA ARTESANAL · </textPath>
-          </text>
-        </svg>
-        <span class="absolute text-honeyBright text-lg">✦</span>
-      </div>
-
       <!-- Sello nuevo de Serodino (sin giro, inclinación fija y aparición al bajar) -->
       <div
         id="serodinoSeal"
@@ -819,10 +805,6 @@
         bee.style.opacity = opacity.toFixed(3);
       });
 
-      if (serodinoSeal && !prefersReducedMotion) {
-        const sealAngle = y * 0.24;
-        serodinoSeal.style.transform = `rotate(${sealAngle.toFixed(2)}deg)`;
-      }
       updateSealReveal(y);
     }
 
