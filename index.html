@@ -68,42 +68,42 @@
       z-index: 2;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
     }
-
+    /* Goteo lateral izquierdo y derecho en el Hero */
+    .hero-drip-side {
+      position: absolute;
+      top: 0;
+      width: 56vw;
+      max-width: 680px;
+      height: 290px;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: multiply;
+      filter: contrast(1.14) saturate(1.12) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+    }
     .hero-drip-left {
-      left: -4vw;
+      left: 0;
       object-position: left top;
       -webkit-mask-image:
-        linear-gradient(to bottom, #000 62%, transparent 100%),
-        linear-gradient(to right, #000 70%, transparent 100%);
-      -webkit-mask-composite: source-in;
+        radial-gradient(ellipse 72% 86% at 0% 0%, #000 58%, transparent 100%);
       mask-image:
-        linear-gradient(to bottom, #000 62%, transparent 100%),
-        linear-gradient(to right, #000 70%, transparent 100%);
-      mask-composite: intersect;
+        radial-gradient(ellipse 72% 86% at 0% 0%, #000 58%, transparent 100%);
     }
-
     .hero-drip-right {
-      right: -4vw;
+      right: 0;
       object-position: right top;
-      transform: scaleX(-1);
       -webkit-mask-image:
-        linear-gradient(to bottom, #000 62%, transparent 100%),
-        linear-gradient(to right, #000 70%, transparent 100%);
-      -webkit-mask-composite: source-in;
+        radial-gradient(ellipse 72% 86% at 100% 0%, #000 58%, transparent 100%);
       mask-image:
-        linear-gradient(to bottom, #000 62%, transparent 100%),
-        linear-gradient(to right, #000 70%, transparent 100%);
-      mask-composite: intersect;
+        radial-gradient(ellipse 72% 86% at 100% 0%, #000 58%, transparent 100%);
     }
 
     @media (min-width: 640px) {
       .hero-drip-side {
-        width: 26vw;
-        max-width: 380px;
-        max-height: 250px;
+        width: 48vw;
+        max-width: 640px;
+        height: 320px;
       }
-      .hero-drip-left { left: -2vw; }
-      .hero-drip-right { right: -2vw; }
     }
 
     /* Patrón hexagonal de panal sutil para la sección crema */
@@ -269,14 +269,14 @@
     <!-- 2. HERO -->
     <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[540px] sm:min-h-[610px] flex flex-col justify-center pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-honey/25">
       <img
-        src="assets/goteo-miel.png"
+        src="assets/hero-goteo-izq.png"
         alt=""
         aria-hidden="true"
         class="hero-drip-side hero-drip-left"
         onerror="this.style.display='none'"
       />
       <img
-        src="assets/goteo-miel.png"
+        src="assets/hero-goteo-der.png"
         alt=""
         aria-hidden="true"
         class="hero-drip-side hero-drip-right"
@@ -342,10 +342,10 @@
         </div>
       </div>
 
-      <!-- Sello de Serodino (+20% de tamaño, sin giro, inclinación fija y aparición al bajar) -->
+      <!-- Sello de Serodino (+10% de tamaño, sin giro, inclinación fija y aparición al bajar) -->
       <div
         id="serodinoSeal"
-        class="seal-reveal pointer-events-none hidden lg:flex absolute right-[9%] bottom-[13%] w-40 h-40 items-center justify-center z-20"
+        class="seal-reveal pointer-events-none hidden lg:flex absolute right-[9%] bottom-[13%] w-44 h-44 items-center justify-center z-20"
       >
         <img
           src="assets/sello-serodino.png"
