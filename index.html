@@ -77,9 +77,9 @@
     .hero-drip-side {
       position: absolute;
       top: 0;
-      width: 42vw;
+      width: 52vw;
       max-width: 560px;
-      height: 145px;
+      height: 185px;
       object-fit: cover;
       pointer-events: none;
       z-index: 2;
@@ -224,7 +224,7 @@
     /* Sello de Serodino: visible desde el inicio con inclinación fija (-10deg) */
     .seal-reveal {
       opacity: 0.94;
-      transform: translate3d(0, 0, 0) rotate(-10deg) scale(1.15);
+      transform: translate3d(0, 0, 0) rotate(-10deg) scale(1);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
@@ -317,7 +317,7 @@
 
   <main>
     <!-- 2. HERO -->
-    <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[540px] sm:min-h-[610px] flex flex-col justify-center pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-honey/25">
+    <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[610px] flex flex-col justify-center pt-20 pb-20 sm:pt-20 sm:pb-20 border-b border-honey/25">
       <img
         src="assets/hero-goteo-izq.png"
         alt=""
@@ -335,15 +335,16 @@
 
       <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[22rem] sm:w-[54rem] sm:h-[30rem] rounded-full bg-honey/10 blur-3xl z-[1]"></div>
 
-      <!-- Plantas botánicas en esquinas inferiores del Hero -->
+      <!-- Esquina inferior izquierda: Planta botánica (visible en mobile y desktop) -->
       <img
         src="assets/botanica-esquina-izq.png"
         alt=""
         aria-hidden="true"
         style="--mask-x: 0%;"
-        class="hero-botanical-corner pointer-events-none hidden sm:block absolute -bottom-3 -left-3 w-48 md:w-56 lg:w-64 object-contain opacity-95 select-none z-[5]"
+        class="hero-botanical-corner pointer-events-none absolute -bottom-2 -left-2 w-28 h-28 sm:w-56 sm:h-auto md:w-56 lg:w-64 object-contain opacity-65 sm:opacity-95 select-none z-[5]"
         onerror="this.style.display='none'"
       />
+      <!-- Esquina inferior derecha: Planta botánica solo en desktop (en mobile va el sello) -->
       <img
         src="assets/botanica-esquina-der.png"
         alt=""
@@ -354,32 +355,32 @@
       />
 
       <!-- Abeja 1: Vuelo en picada suave hacia la izquierda -->
-      <div class="scroll-bee pointer-events-none absolute left-[4%] sm:left-[12%] top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
+      <div class="scroll-bee pointer-events-none absolute left-[3%] sm:left-[12%] top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
         <div class="bee-float-1">
           <img
             src="assets/abeja-picada-izq.png"
             alt=""
             aria-hidden="true"
-            class="w-12 h-12 sm:w-[72px] sm:h-[72px] object-contain botanical-ink-dark opacity-85 sm:opacity-100"
+            class="w-12 h-12 sm:w-[72px] sm:h-[72px] object-contain botanical-ink-dark opacity-90 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
       </div>
 
       <!-- Abeja 2: Tres cuartos en vuelo -->
-      <div class="scroll-bee pointer-events-none absolute right-[4%] sm:right-[11%] top-[35%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
+      <div class="scroll-bee pointer-events-none absolute right-[3%] sm:right-[11%] top-[36%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
         <div class="bee-float-2">
           <img
             src="assets/abeja-vuelo.png"
             alt=""
             aria-hidden="true"
-            class="w-12 h-12 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-80 sm:opacity-100"
+            class="w-12 h-12 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-85 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
       </div>
 
-      <!-- Abeja 3: En fuga hacia la izquierda -->
+      <!-- Abeja 3: En fuga hacia la izquierda (solo desktop) -->
       <div class="scroll-bee pointer-events-none hidden md:block absolute left-[17%] bottom-[16%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36">
         <div class="bee-float-2">
           <img
@@ -392,9 +393,21 @@
         </div>
       </div>
 
-      <!-- Sello de Serodino (+10% de tamaño, sin giro, inclinación fija y visible desde el inicio) -->
+      <!-- Sello de Serodino: discreto en esquina inferior derecha en mobile, grande en lg -->
       <div
         id="serodinoSeal"
+        class="seal-reveal pointer-events-none flex absolute right-2 -bottom-1 sm:hidden w-24 h-24 items-center justify-center z-20 opacity-85"
+      >
+        <img
+          src="assets/sello-serodino.png"
+          alt="Sello de Serodino"
+          class="w-full h-full object-contain rounded-full drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]"
+          onerror="this.outerHTML='<svg class=&quot;w-full h-full&quot; viewBox=&quot;0 0 120 120&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;54&quot; fill=&quot;#15120F&quot; fill-opacity=&quot;0.82&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;2.2&quot;/><line x1=&quot;8&quot; y1=&quot;50&quot; x2=&quot;112&quot; y2=&quot;50&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><line x1=&quot;8&quot; y1=&quot;70&quot; x2=&quot;112&quot; y2=&quot;70&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><text x=&quot;60&quot; y=&quot;64&quot; text-anchor=&quot;middle&quot; fill=&quot;#C9923A&quot; font-size=&quot;12&quot; font-weight=&quot;700&quot; letter-spacing=&quot;2&quot;>SERODINO</text></svg>'"
+        />
+      </div>
+
+      <div
+        id="serodinoSealDesktop"
         class="seal-reveal pointer-events-none hidden lg:flex absolute right-[9%] bottom-[13%] w-44 h-44 items-center justify-center z-20"
       >
         <img
@@ -768,13 +781,14 @@
     mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
-    const serodinoSeal = document.getElementById('serodinoSeal');
+    const serodinoSeals = document.querySelectorAll('.seal-reveal');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollRafId = null;
 
     function updateSealReveal(scrollY) {
-      if (!serodinoSeal) return;
-      serodinoSeal.classList.toggle('is-visible', prefersReducedMotion || scrollY > 40);
+      if (!serodinoSeals.length) return;
+      const shouldShow = prefersReducedMotion || scrollY > 40;
+      serodinoSeals.forEach((seal) => seal.classList.toggle('is-visible', shouldShow));
     }
 
     function animateBees() {
