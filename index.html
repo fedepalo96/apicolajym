@@ -47,32 +47,62 @@
     /* Textura oscura de cera con integración de assets/bg-panal-oscuro.jpeg */
     .bg-wax-texture {
       background-color: #1C1815;
-    /* Overlay superior de miel derramada en el Hero (fundido en esquinas para no tapar el H1) */
-    .hero-drip-overlay {
+      background-image:
+        linear-gradient(180deg, rgba(24, 20, 17, 0.72) 0%, rgba(28, 24, 21, 0.88) 100%),
+        url('assets/bg-panal-oscuro.jpeg'),
+        radial-gradient(rgba(229, 154, 26, 0.06) 1px, transparent 0);
+      background-size: cover, cover, 28px 28px;
+      background-position: center, center, 0 0;
+    }
+
+    /* Capas laterales de goteo: dejan el centro libre y evitan el corte horizontal */
+    .hero-drip-side {
       position: absolute;
       top: 0;
-      left: 0;
-      width: 100%;
+      width: 44vw;
+      max-width: 560px;
+      height: auto;
+      max-height: 210px;
+      object-fit: cover;
       pointer-events: none;
       z-index: 2;
-      max-height: 112px;
-      object-fit: cover;
-      object-position: top center;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-drip-left {
+      left: -4vw;
+      object-position: left top;
       -webkit-mask-image:
-        linear-gradient(to bottom, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%),
-        radial-gradient(ellipse 72% 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 1) 78%);
+        linear-gradient(to bottom, #000 62%, transparent 100%),
+        linear-gradient(to right, #000 70%, transparent 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(to bottom, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%),
-        radial-gradient(ellipse 72% 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 1) 78%);
+        linear-gradient(to bottom, #000 62%, transparent 100%),
+        linear-gradient(to right, #000 70%, transparent 100%);
       mask-composite: intersect;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .hero-drip-right {
+      right: -4vw;
+      object-position: right top;
+      transform: scaleX(-1);
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 62%, transparent 100%),
+        linear-gradient(to right, #000 70%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, #000 62%, transparent 100%),
+        linear-gradient(to right, #000 70%, transparent 100%);
+      mask-composite: intersect;
     }
 
     @media (min-width: 640px) {
-      .hero-drip-overlay {
-        max-height: 215px;
+      .hero-drip-side {
+        width: 34vw;
+        max-height: 295px;
       }
+      .hero-drip-left { left: -2vw; }
+      .hero-drip-right { right: -2vw; }
     }
 
     /* Patrón hexagonal de panal sutil para la sección crema */
@@ -93,24 +123,7 @@
     }
 
     .botanical-ink-dark {
-      filter: brightness(1.32) contrast(1.08) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-    }
-
-    @media (max-width: 767px) {
-      .botanical-ink-dark {
-        filter: brightness(1.24) contrast(1.04);
-      }
-    }
-
-    /* Animación suave de flotación para abejas en reposo */
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(3deg); }
-    }
-
-    @keyframes floatSoftAlt {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(8px) rotate(-4deg); }
+      filter: brightness(1.36) contrast(1.1) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
     }
 
     /* Oscilación orgánica tipo vuelo suspendido (micro-vibración + deriva en el lugar) */
@@ -147,7 +160,7 @@
       will-change: transform, opacity;
     }
 
-    /* Rotación del sello impulsada por scroll (con fallback suave) */
+    /* Rotación del sello impulsada por scroll */
     .seal-spin {
       will-change: transform;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -238,46 +251,77 @@
   </header>
 
   <main>
-    <!-- 2. HERO (FONDO OSCURO DE CERA + ABEJAS BOTÁNICAS PARALLAX) -->
-    <section id="inicio" class="relative bg-wax-texture overflow-hidden pt-16 pb-14 sm:pt-20 sm:pb-16 border-b border-honey/25">
+    <!-- 2. HERO (FONDO OSCURO DE CERA + GOTEO LATERAL + BOTÁNICA + ABEJAS PARALLAX) -->
+    <section id="inicio" class="relative bg-wax-texture overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20 border-b border-honey/25">
+      <!-- Goteo lateral izquierdo y derecho (deja el centro libre para el H1) -->
       <img
         src="assets/goteo-miel.png"
         alt=""
         aria-hidden="true"
-        class="hero-drip-overlay"
+        class="hero-drip-side hero-drip-left"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="assets/goteo-miel.png"
+        alt=""
+        aria-hidden="true"
+        class="hero-drip-side hero-drip-right"
         onerror="this.style.display='none'"
       />
 
+      <!-- Glow radial cálido detrás del título -->
       <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[22rem] sm:w-[54rem] sm:h-[30rem] rounded-full bg-honey/10 blur-3xl z-[1]"></div>
 
+      <!-- Ramitas botánicas inferiores (Carinata) -->
+      <svg class="pointer-events-none hidden sm:block absolute bottom-0 left-0 w-44 lg:w-56 opacity-80 select-none z-[5]" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+        <path d="M-10 185C28 140 58 105 92 78" stroke="#3A5A40" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M35 138C22 120 18 102 22 86" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
+        <path d="M62 108C80 108 98 114 114 128" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="18" cy="112" rx="14" ry="5" transform="rotate(-38 18 112)" fill="#3A5A40" fill-opacity="0.78"/>
+        <ellipse cx="52" cy="144" rx="16" ry="5.5" transform="rotate(-18 52 144)" fill="#4E6B3A" fill-opacity="0.72"/>
+        <ellipse cx="96" cy="112" rx="14" ry="5" transform="rotate(24 96 112)" fill="#3A5A40" fill-opacity="0.78"/>
+        <circle cx="92" cy="76" r="5" fill="#F2B705"/><circle cx="101" cy="79" r="4" fill="#E59A1A"/><circle cx="96" cy="68" r="4" fill="#F6C844"/>
+        <circle cx="22" cy="84" r="4.5" fill="#F2B705"/><circle cx="15" cy="78" r="3.5" fill="#F6C844"/>
+      </svg>
+      <svg class="pointer-events-none hidden sm:block absolute bottom-0 right-0 w-44 lg:w-56 opacity-80 select-none z-[5]" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+        <path d="M230 185C192 140 162 105 128 78" stroke="#3A5A40" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M185 138C198 120 202 102 198 86" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
+        <path d="M158 108C140 108 122 114 106 128" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="202" cy="112" rx="14" ry="5" transform="rotate(38 202 112)" fill="#3A5A40" fill-opacity="0.78"/>
+        <ellipse cx="168" cy="144" rx="16" ry="5.5" transform="rotate(18 168 144)" fill="#4E6B3A" fill-opacity="0.72"/>
+        <ellipse cx="124" cy="112" rx="14" ry="5" transform="rotate(-24 124 112)" fill="#3A5A40" fill-opacity="0.78"/>
+        <circle cx="128" cy="76" r="5" fill="#F2B705"/><circle cx="119" cy="79" r="4" fill="#E59A1A"/><circle cx="124" cy="68" r="4" fill="#F6C844"/>
+        <circle cx="198" cy="84" r="4.5" fill="#F2B705"/><circle cx="205" cy="78" r="3.5" fill="#F6C844"/>
+      </svg>
+
       <!-- Abeja 1: Cenital (Izquierda superior) -->
-      <div class="scroll-bee pointer-events-none absolute left-[3%] sm:left-[7%] top-[44%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
+      <div class="scroll-bee pointer-events-none absolute left-[4%] sm:left-[12%] top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
         <div class="bee-float-1">
           <img
             src="assets/abeja-cenital.png"
             alt=""
             aria-hidden="true"
-            class="w-11 h-11 sm:w-20 sm:h-20 object-contain botanical-ink-dark rotate-12 opacity-65 sm:opacity-100"
+            class="w-11 h-11 sm:w-16 sm:h-16 object-contain botanical-ink-dark rotate-12 opacity-80 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
       </div>
 
       <!-- Abeja 2: Tres cuartos en vuelo (Derecha media) -->
-      <div class="scroll-bee pointer-events-none absolute right-[3%] sm:right-[7%] top-[34%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
+      <div class="scroll-bee pointer-events-none absolute right-[4%] sm:right-[11%] top-[35%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
         <div class="bee-float-2">
           <img
             src="assets/abeja-vuelo.png"
             alt=""
             aria-hidden="true"
-            class="w-12 h-12 sm:w-24 sm:h-24 object-contain botanical-ink-dark opacity-65 sm:opacity-100"
+            class="w-12 h-12 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-80 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
       </div>
 
-      <!-- Abeja 3: En fuga hacia la derecha (Inferior izquierda) -->
-      <div class="scroll-bee pointer-events-none hidden md:block absolute left-[12%] bottom-[12%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36">
+      <!-- Abeja 3: En fuga hacia la izquierda (Inferior izquierda) -->
+      <div class="scroll-bee pointer-events-none hidden md:block absolute left-[17%] bottom-[16%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36">
         <div class="bee-float-2">
           <img
             src="assets/abeja-vuelo.png"
@@ -290,7 +334,7 @@
       </div>
 
       <!-- Sello circular decorativo -->
-      <div class="pointer-events-none hidden lg:flex absolute right-[7%] bottom-[10%] w-24 h-24 items-center justify-center z-10 opacity-80">
+      <div class="pointer-events-none hidden lg:flex absolute right-[12%] bottom-[16%] w-28 h-28 items-center justify-center z-10 opacity-90">
         <svg id="serodinoSeal" class="w-full h-full seal-spin" viewBox="0 0 120 120">
           <defs>
             <path id="sealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
@@ -309,7 +353,7 @@
           Apícola JyM
         </p>
 
-        <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight text-cream mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
+        <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-[3.55rem] leading-[1.1] tracking-tight text-cream mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
           Miel pura de monte,<br class="hidden sm:inline" />
           directa de nuestras colmenas
         </h1>
@@ -318,7 +362,7 @@
           Cosechada artesanalmente en <span class="text-cream font-medium">Serodino, Santa Fe</span>. Desde el monte nativo hasta tu mesa, a 50 km de Rosario. Sin calentar, sin pasteurizar, sin alterar: miel viva en su estado más puro.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-9">
           <a
             href="#cosecha"
             class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 rounded-full bg-honey hover:bg-honeyBright text-waxDark font-bold text-sm sm:text-base shadow-lg shadow-honey/25 transition-all"
@@ -350,9 +394,8 @@
       </div>
     </section>
 
-    <!-- 3. NUESTRA COSECHA (CREMA + RAMA DE CARINATA + ABEJA TREPANDO + CUCHARA MIELERA) -->
+    <!-- 3. NUESTRA COSECHA -->
     <section id="cosecha" class="relative bg-honeycomb-cream text-charcoal py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-caramel/20">
-      <!-- Rama de flor de Carinata en esquina superior derecha -->
       <img
         src="assets/rama-carinata.png"
         alt=""
@@ -375,9 +418,8 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
-          <!-- Tarjeta 1: 500 g con abeja trepando en el borde -->
+          <!-- Tarjeta 1: 500 g -->
           <article class="reveal relative group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <!-- Abeja trepando de perfil sobre el borde derecho de la tarjeta -->
             <img
               src="assets/abeja-trepando.png"
               alt=""
@@ -397,7 +439,6 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
-              <!-- Fallback ilustrado -->
               <div class="hidden w-full h-full flex items-center justify-center p-6">
                 <img
                   src="assets/frasco-hexagonal.png"
@@ -434,7 +475,6 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
-              <!-- Fallback ilustrado -->
               <div class="hidden w-full h-full flex items-center justify-center p-6">
                 <img
                   src="assets/frasco-hexagonal.png"
@@ -459,7 +499,6 @@
           </article>
         </div>
 
-        <!-- Franja informativa inferior con Cuchara Mielera -->
         <div class="mt-14 relative bg-wax text-cream rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-xs sm:text-sm border border-honey/35 shadow-md reveal">
           <img
             src="assets/cuchara-mielera.png"
@@ -475,9 +514,8 @@
       </div>
     </section>
 
-    <!-- 4. EL ORIGEN (ABEJA LIBANDO FLOR + HISTORIA) -->
+    <!-- 4. EL ORIGEN -->
     <section id="origen" class="relative bg-wax-texture py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-honey/25">
-      <!-- Abeja libando flor en esquina inferior derecha -->
       <img
         src="assets/abeja-flor.png"
         alt=""
@@ -497,7 +535,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          <!-- Collage polaroid -->
           <div class="lg:col-span-6 relative pb-12 sm:pb-16 reveal">
             <div class="bg-[#F5EFE2] p-3.5 pb-6 rounded-xl shadow-2xl border border-caramel/25 -rotate-2 max-w-md mx-auto lg:mx-0">
               <div class="rounded-lg overflow-hidden bg-[#2E3A28] h-64 sm:h-72">
@@ -520,7 +557,6 @@
               </p>
             </div>
 
-            <!-- Mini polaroid superpuesta -->
             <div class="bg-[#F5EFE2] p-2.5 pb-4 rounded-xl shadow-2xl border border-caramel/25 rotate-3 w-48 sm:w-56 absolute -bottom-2 right-2 sm:right-6 lg:right-0">
               <div class="rounded-lg overflow-hidden bg-[#FAF4E8] h-28 sm:h-32 flex items-center justify-center p-2">
                 <img
@@ -536,7 +572,6 @@
             </div>
           </div>
 
-          <!-- Historia -->
           <div class="lg:col-span-6 reveal">
             <div class="relative bg-waxLight/95 border border-honey/30 rounded-3xl p-7 sm:p-10 shadow-xl">
               <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-honeyBright mb-3">
@@ -569,7 +604,7 @@
       </div>
     </section>
 
-    <!-- 5. ¿SABÍAS QUÉ? • SABERES DE LA COLMENA (ABEJA POSADA SOBRE PANAL) -->
+    <!-- 5. ¿SABÍAS QUÉ? • SABERES DE LA COLMENA -->
     <section id="saberes" class="relative bg-amber-banner py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
       <div class="relative z-10 max-w-4xl mx-auto text-center reveal">
         <h2 class="font-serif font-bold text-3xl sm:text-4xl text-cream mb-10 drop-shadow-sm">
@@ -587,7 +622,6 @@
           </button>
 
           <div class="w-full max-w-2xl bg-cream text-charcoal rounded-3xl p-6 sm:p-8 shadow-2xl border border-caramel/20 text-left flex flex-col sm:flex-row items-center gap-6 min-h-[180px]">
-            <!-- Ilustración de abeja sobre 3 hexágonos de panal -->
             <div class="w-24 h-24 rounded-2xl bg-creamSoft border border-caramel/20 flex items-center justify-center shrink-0 p-2">
               <img
                 src="assets/abeja-panal.png"
@@ -752,14 +786,13 @@
         const tx = y * dx * factorX;
         const ty = y * dy * factorY;
         const r = progress * rot * (isCompact ? 0.5 : 1);
-        const baseOpacity = isCompact ? 0.65 : 1;
+        const baseOpacity = isCompact ? 0.72 : 1;
         const opacity = Math.max(0, baseOpacity * (1 - progress * 1.15));
 
         bee.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${r}deg)`;
         bee.style.opacity = opacity.toFixed(3);
       });
 
-      // Rotación continua y reactiva al scroll para el sello de Serodino
       if (serodinoSeal && !prefersReducedMotion) {
         const sealAngle = y * 0.24;
         serodinoSeal.style.transform = `rotate(${sealAngle.toFixed(2)}deg)`;
