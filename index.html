@@ -6,6 +6,21 @@
   <title>ApícolaJyM</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
 
+  <!-- Open Graph / WhatsApp / Redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ApícolaJyM" />
+  <meta property="og:title" content="ApícolaJyM — Miel Pura de Monte" />
+  <meta property="og:description" content="Miel pura de monte cosechada artesanalmente en Serodino, Santa Fe. Sin calentar ni pasteurizar. Entregas y puntos de retiro en Serodino y Rosario." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Apícola JyM — Miel Pura de Monte · Serodino y Rosario" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ApícolaJyM — Miel Pura de Monte" />
+  <meta name="twitter:description" content="Cosecha artesanal en Serodino, Santa Fe. Entregas y puntos de retiro en Serodino y Rosario." />
+  <meta name="twitter:image" content="assets/og-image.jpg" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -130,7 +145,6 @@
       mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
     }
 
-    /* Logo del header: integra el PNG con fondo claro dentro del círculo dorado */
     /* Logo del header: conserva el color real del PNG sobre el círculo */
     .header-logo-img {
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
@@ -173,7 +187,7 @@
     /* Sello de Serodino: visible desde el inicio con inclinación fija (-10deg) */
     .seal-reveal {
       opacity: 0.94;
-      transform: translate3d(0, 0, 0) rotate(-10deg) scale(1);
+      transform: translate3d(0, 0, 0) rotate(-10deg) scale(1.15);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
@@ -426,7 +440,7 @@
                 <span class="text-[9px] uppercase tracking-wider opacity-80">Frasco</span>
               </span>
               <img
-                src="assets/500g.jpeg"
+                src="assets/frasco-500g.jpeg"
                 alt="Frasco Miel Pura de Monte 500 g — ApícolaJyM"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
@@ -451,7 +465,7 @@
                 <span class="text-[9px] uppercase tracking-wider opacity-85">Frasco</span>
               </span>
               <img
-                src="assets/250g.jpeg"
+                src="assets/frasco-250g.jpeg"
                 alt="Frasco Miel Pura de Monte 250 g — ApícolaJyM"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
