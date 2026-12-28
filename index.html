@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApícolaJyM v2 — Miel Pura de Monte | Serodino &amp; Rosario</title>
+  <title>ApícolaJyM</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -129,6 +130,12 @@
       mask-image: radial-gradient(ellipse 88% 88% at var(--mask-x, 0%) 100%, #000 58%, transparent 100%);
     }
 
+    /* Logo del header: integra el PNG con fondo claro dentro del círculo dorado */
+    .header-logo-img {
+      filter: invert(1) sepia(0.85) saturate(3.2) hue-rotate(356deg) brightness(0.92) contrast(1.15);
+      mix-blend-mode: screen;
+    }
+
     /* Oscilación orgánica tipo vuelo suspendido */
     @keyframes beeHoverA {
       0%   { transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1); }
@@ -207,11 +214,11 @@
   <header id="navbar" class="sticky top-0 z-50 bg-waxDark/90 backdrop-blur-md border-b border-honey/20 transition-shadow duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center gap-3 group shrink-0">
-        <span class="w-10 h-10 rounded-full bg-honey/15 border border-honey/45 flex items-center justify-center group-hover:bg-honey/25 transition-colors overflow-hidden p-1">
+        <span class="w-11 h-11 rounded-full bg-waxDark border border-honey/65 flex items-center justify-center group-hover:border-honeyBright transition-colors overflow-hidden p-1.5 shadow-sm">
           <img
-            src="assets/abeja-cenital.png"
+            src="assets/logo.png"
             alt="Logo ApícolaJyM"
-            class="w-full h-full object-contain botanical-ink-dark"
+            class="w-full h-full object-contain scale-110 header-logo-img"
             onerror="this.outerHTML='<span class=&quot;text-honeyBright text-lg&quot;>✦</span>'"
           />
         </span>
