@@ -166,28 +166,9 @@
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Sello editorial del Hero: inclinación sutil + aparición al bajar (sin giro) */
-    .hero-seal-reveal {
-      opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.95) rotate(-10deg);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
-    }
-
-    .hero-seal-reveal.is-revealed {
-      opacity: 0.96;
-      transform: translate3d(0, 0, 0) scale(1) rotate(-10deg);
-    }
-
-    .hero-seal-img {
-      mix-blend-mode: screen;
-      filter: sepia(0.35) saturate(1.25) brightness(0.96) contrast(1.12) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .bee-float-1, .bee-float-2 { animation: none; }
-      .scroll-bee, .seal-spin, .hero-seal-reveal { transition: none; }
-      .hero-seal-reveal { opacity: 0.96; transform: rotate(-10deg); }
+      .scroll-bee, .seal-spin { transition: none; }
     }
 
     /* Reveal al hacer scroll */
@@ -354,15 +335,7 @@
 
       <!-- Sello circular decorativo -->
       <div class="pointer-events-none hidden lg:flex absolute right-[12%] bottom-[16%] w-28 h-28 items-center justify-center z-10 opacity-90">
-      <!-- Sello editorial de Serodino (aparece al bajar, con inclinación sutil y sin giro) -->
-      <div id="heroSerodinoSeal" class="pointer-events-none hidden sm:flex absolute right-[6%] lg:right-[10%] bottom-[11%] lg:bottom-[14%] w-24 h-24 lg:w-32 lg:h-32 items-center justify-center z-20 hero-seal-reveal">
-        <img
-          src="assets/sello-serodino.png"
-          alt="Sello Serodino — Santa Fe, Argentina"
-          class="w-full h-full object-contain rounded-full hero-seal-img select-none"
-          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-        />
-        <svg id="serodinoSeal" class="hidden w-full h-full seal-spin" viewBox="0 0 120 120">
+        <svg id="serodinoSeal" class="w-full h-full seal-spin" viewBox="0 0 120 120">
           <defs>
             <path id="sealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
           </defs>
@@ -371,7 +344,7 @@
             <textPath href="#sealPath">SERODINO · SANTA FE · COSECHA ARTESANAL · </textPath>
           </text>
         </svg>
-        <span class="hidden absolute text-honeyBright text-lg">✦</span>
+        <span class="absolute text-honeyBright text-lg">✦</span>
       </div>
 
       <!-- Contenido Principal -->
@@ -795,7 +768,6 @@
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
     const serodinoSeal = document.getElementById('serodinoSeal');
-    const heroSerodinoSeal = document.getElementById('heroSerodinoSeal');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollRafId = null;
 
@@ -820,11 +792,6 @@
         bee.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${r}deg)`;
         bee.style.opacity = opacity.toFixed(3);
       });
-
-      if (heroSerodinoSeal) {
-        const shouldRevealSeal = prefersReducedMotion || y > 36;
-        heroSerodinoSeal.classList.toggle('is-revealed', shouldRevealSeal);
-      }
 
       if (serodinoSeal && !prefersReducedMotion) {
         const sealAngle = y * 0.24;
