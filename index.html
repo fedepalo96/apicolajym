@@ -161,13 +161,7 @@
       will-change: transform, opacity;
     }
 
-    /* Rotación del sello impulsada por scroll */
-    .seal-spin {
-      will-change: transform;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Sello nuevo de Serodino: sin giro, con inclinación y aparición al bajar */
+    /* Sello de Serodino: sin giro, inclinación fija (-10deg) y aparición al bajar */
     .hero-seal-reveal {
       opacity: 0;
       transform: translate3d(0, 18px, 0) rotate(-10deg) scale(0.96);
@@ -176,14 +170,14 @@
     }
 
     .hero-seal-reveal.is-visible {
-      opacity: 0.94;
+      opacity: 0.96;
       transform: translate3d(0, 0, 0) rotate(-10deg) scale(1);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .bee-float-1, .bee-float-2 { animation: none; }
-      .scroll-bee, .seal-spin, .hero-seal-reveal { transition: none; }
-      .hero-seal-reveal { opacity: 0.94; transform: rotate(-10deg); }
+      .scroll-bee, .hero-seal-reveal { transition: none; }
+      .hero-seal-reveal { opacity: 0.96; transform: rotate(-10deg); }
     }
 
     /* Reveal al hacer scroll */
@@ -381,16 +375,16 @@
             <text fill="#C9923A" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700" letter-spacing="3">
               <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">APÍCOLA JYM</textPath>
             </text>
-            <text fill="#C9923A" font-family="Playfair Display, Georgia, serif" font-size="11" font-weight="700" letter-spacing="2.4">
-              <textPath href="#heroBottomArc" startOffset="50%" text-anchor="middle">SANTA FE · ARG</textPath>
-            </text>
-          </g>
-          <line x1="6" y1="100" x2="234" y2="100" stroke="#C9923A" stroke-width="2.2" stroke-linecap="round" />
-          <line x1="6" y1="140" x2="234" y2="140" stroke="#C9923A" stroke-width="2.2" stroke-linecap="round" />
-          <text x="120" y="127" text-anchor="middle" fill="#C9923A" font-family="Playfair Display, Georgia, serif" font-size="20" font-weight="700" letter-spacing="3">
-            SERODINO
-          </text>
-        </svg>
+      <!-- Sello de Serodino (sin giro, inclinación fija y reveal al bajar) -->
+      <div
+        id="serodinoStamp"
+        class="hero-seal-reveal pointer-events-none hidden lg:flex absolute right-[11%] bottom-[15%] w-32 h-32 items-center justify-center z-10"
+      >
+        <img
+          src="assets/sello-serodino.png"
+          alt="Sello de Serodino"
+          class="w-full h-full object-contain rounded-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]"
+        />
       </div>
 
       <!-- Contenido Principal -->
@@ -813,17 +807,17 @@
     }, { passive: true });
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
-    const serodinoSeal = document.getElementById('serodinoSeal');
+    const serodinoStamp = document.getElementById('serodinoStamp');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollRafId = null;
-    let sealRevealed = prefersReducedMotion;
+    let stampRevealed = prefersReducedMotion;
 
-    function updateSealReveal(scrollY) {
-      if (!serodinoSeal) return;
-      if (prefersReducedMotion || scrollY > 36) {
-        sealRevealed = true;
+    function updateStampReveal(scrollY) {
+      if (!serodinoStamp) return;
+      if (prefersReducedMotion || scrollY > 40) {
+        stampRevealed = true;
       }
-      serodinoSeal.classList.toggle('is-visible', sealRevealed);
+      serodinoStamp.classList.toggle('is-visible', stampRevealed);
     }
 
     function animateBees() {
@@ -848,8 +842,7 @@
         bee.style.opacity = opacity.toFixed(3);
       });
 
-      // Sin rotación: solo aparición al bajar con inclinación fija de -10°
-      updateSealReveal(y);
+      updateStampReveal(y);
     }
 
     function scheduleBeeAnimation() {
