@@ -341,9 +341,21 @@
         alt=""
         aria-hidden="true"
         style="--mask-x: 0%;"
-        class="hero-botanical-corner pointer-events-none absolute -bottom-1 -left-2 w-36 h-36 sm:w-56 sm:h-auto md:w-56 lg:w-64 object-contain opacity-90 sm:opacity-95 select-none z-[5]"
+        class="hero-botanical-corner pointer-events-none absolute -bottom-1 -left-2 w-40 h-40 sm:w-56 sm:h-auto md:w-56 lg:w-64 object-contain opacity-90 sm:opacity-95 select-none z-[5]"
         onerror="this.style.display='none'"
       />
+      <!-- Abejita micro junto a la planta inferior izquierda (solo mobile, fuga corta hacia afuera) -->
+      <div class="scroll-bee pointer-events-none flex sm:hidden left-[18%] bottom-[13%] z-20" data-dx="-0.75" data-dy="-0.55" data-rot="-18">
+        <div class="bee-float-1">
+          <img
+            src="assets/abeja-picada-izq.png"
+            alt=""
+            aria-hidden="true"
+            class="w-9 h-9 object-contain botanical-ink-dark opacity-75"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
       <!-- Esquina inferior derecha: Planta botánica solo en desktop (en mobile va el sello) -->
       <img
         src="assets/botanica-esquina-der.png"
@@ -355,26 +367,26 @@
       />
 
       <!-- Abeja 1: Vuelo en picada suave hacia la izquierda -->
-      <div class="scroll-bee pointer-events-none absolute left-[2%] sm:left-[12%] top-[28%] sm:top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
+      <div class="scroll-bee pointer-events-none absolute left-[1.5%] sm:left-[12%] top-[28%] sm:top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
         <div class="bee-float-1">
           <img
             src="assets/abeja-picada-izq.png"
             alt=""
             aria-hidden="true"
-            class="w-12 h-12 sm:w-[72px] sm:h-[72px] object-contain botanical-ink-dark opacity-90 sm:opacity-100"
+            class="w-10 h-10 sm:w-[72px] sm:h-[72px] object-contain botanical-ink-dark opacity-85 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
       </div>
 
       <!-- Abeja 2: Tres cuartos en vuelo -->
-      <div class="scroll-bee pointer-events-none absolute right-[2%] sm:right-[11%] top-[29%] sm:top-[36%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
+      <div class="scroll-bee pointer-events-none absolute right-[1.5%] sm:right-[11%] top-[29%] sm:top-[36%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
         <div class="bee-float-2">
           <img
             src="assets/abeja-vuelo.png"
             alt=""
             aria-hidden="true"
-            class="w-12 h-12 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-85 sm:opacity-100"
+            class="w-11 h-11 sm:w-20 sm:h-20 object-contain botanical-ink-dark opacity-80 sm:opacity-100"
             onerror="this.style.display='none'"
           />
         </div>
