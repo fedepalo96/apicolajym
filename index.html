@@ -317,7 +317,7 @@
 
   <main>
     <!-- 2. HERO -->
-    <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[610px] flex flex-col justify-center pt-20 pb-20 sm:pt-20 sm:pb-20 border-b border-honey/25">
+    <section id="inicio" class="relative bg-wax-texture overflow-hidden min-h-[540px] sm:min-h-[610px] flex flex-col justify-center pt-14 pb-12 sm:pt-20 sm:pb-20 border-b border-honey/25">
       <img
         src="assets/hero-goteo-izq.png"
         alt=""
@@ -344,11 +344,11 @@
         class="hero-botanical-corner pointer-events-none absolute -bottom-1 -left-2 w-40 h-40 sm:w-56 sm:h-auto md:w-56 lg:w-64 object-contain opacity-92 sm:opacity-95 select-none z-[5]"
         onerror="this.style.display='none'"
       />
-      <!-- Abejita micro pegada a la planta inferior izquierda (solo mobile) -->
+      <!-- Abejita micro pegada a la planta inferior izquierda (solo mobile, mirando a la izquierda) -->
       <div class="scroll-bee pointer-events-none flex sm:hidden absolute left-14 bottom-12 z-20" data-dx="-0.4" data-dy="-0.3" data-rot="-12">
         <div class="bee-float-1">
           <img
-            src="assets/abeja-vuelo.png"
+            src="assets/abeja-picada-izq.png"
             alt=""
             aria-hidden="true"
             class="w-8 h-8 object-contain botanical-ink-dark opacity-85"
@@ -431,7 +431,7 @@
       </div>
 
       <!-- Contenido Principal -->
-      <div class="relative z-30 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-0 text-center opacity-100 shrink-0">
+      <div class="relative z-30 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-0 text-center opacity-100 shrink-0">
         <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.35em] text-honeyBright mb-3">
           Apícola JyM
         </p>
@@ -441,11 +441,11 @@
           directa de nuestras colmenas
         </h1>
 
-        <p class="text-sm sm:text-base text-cream/80 max-w-2xl mx-auto leading-relaxed mb-7">
+        <p class="text-sm sm:text-base text-cream/80 max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-7">
           Cosechada artesanalmente en <span class="text-cream font-medium">Serodino, Santa Fe</span>. Desde el monte nativo hasta tu mesa, a 50 km de Rosario. Sin calentar, sin pasteurizar, sin alterar: miel viva en su estado más puro.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-9">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6 sm:mb-9">
           <a
             href="#cosecha"
             class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 rounded-full bg-honey hover:bg-honeyBright text-waxDark font-bold text-sm sm:text-base shadow-lg shadow-honey/25 transition-all"
