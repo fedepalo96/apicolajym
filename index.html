@@ -153,6 +153,17 @@
         linear-gradient(180deg, #181410 0%, #14110E 55%, #110E0B 100%);
     }
 
+    /* Matiz sutil de monte/cera para diferenciar El Origen del Hero */
+    .bg-origin-monte {
+      background-color: #1A1914;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 25% 15%, rgba(58, 90, 64, 0.16) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(22, 20, 16, 0.78) 0%, rgba(26, 23, 19, 0.9) 100%),
+        url('assets/bg-panal-oscuro.jpeg');
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+    }
+
     /* Patrón hexagonal de panal sutil para la sección crema */
     .bg-honeycomb-cream {
       background-color: #FAF4E8;
@@ -161,7 +172,10 @@
 
     /* Fondo ámbar/dorado intenso para Saberes */
     .bg-amber-banner {
-      background: linear-gradient(135deg, #A45B0E 0%, #C97A16 48%, #D4881A 100%);
+      background:
+        radial-gradient(circle at 8% 35%, rgba(250, 244, 232, 0.08) 0%, transparent 34%),
+        radial-gradient(circle at 92% 65%, rgba(250, 244, 232, 0.08) 0%, transparent 34%),
+        linear-gradient(135deg, #A45B0E 0%, #C97A16 48%, #D4881A 100%);
     }
 
     /* Integración de ilustraciones botánicas */
@@ -280,19 +294,24 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-cream/80">
-        <a href="#cosecha" class="hover:text-honeyBright transition-colors">Nuestra Cosecha</a>
+        <a href="#cosecha" class="hover:text-honeyBright transition-colors whitespace-nowrap">Nuestros productos</a>
         <span class="text-honey/35">·</span>
-        <a href="#origen" class="hover:text-honeyBright transition-colors">El Origen</a>
+        <a href="#origen" class="hover:text-honeyBright transition-colors whitespace-nowrap">Nosotros</a>
         <span class="text-honey/35">·</span>
-        <a href="#saberes" class="hover:text-honeyBright transition-colors">Saberes de la Colmena</a>
+        <a href="#saberes" class="hover:text-honeyBright transition-colors whitespace-nowrap">Curiosidades</a>
+        <span class="text-honey/35">·</span>
+        <a href="#contacto" class="hover:text-honeyBright transition-colors whitespace-nowrap">Contacto</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
         <a
-          href="#contacto"
-          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-honey/70 text-honeyBright hover:bg-honey hover:text-waxDark text-xs sm:text-sm font-semibold tracking-wide transition-all"
+          href="https://www.instagram.com/apicolajym_2023/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-honey/70 text-honeyBright hover:bg-honey hover:text-waxDark text-xs sm:text-sm font-semibold tracking-wide transition-all whitespace-nowrap"
         >
-          Contacto &amp; Pedidos
+          <span>Pedir por Instagram</span>
+          <span aria-hidden="true">↗</span>
         </a>
         <button
           id="menuBtn"
@@ -308,10 +327,18 @@
     </div>
 
     <div id="mobileMenu" class="hidden lg:hidden bg-waxDark border-t border-honey/20 px-4 py-3 space-y-2 text-sm font-medium">
-      <a href="#cosecha" class="block py-2 text-cream/85 hover:text-honeyBright">Nuestra Cosecha</a>
-      <a href="#origen" class="block py-2 text-cream/85 hover:text-honeyBright">El Origen</a>
-      <a href="#saberes" class="block py-2 text-cream/85 hover:text-honeyBright">Saberes de la Colmena</a>
-      <a href="#contacto" class="block py-2 text-honeyBright font-semibold">Contacto &amp; Pedidos</a>
+      <a href="#cosecha" class="block py-2 text-cream/85 hover:text-honeyBright">Nuestros productos</a>
+      <a href="#origen" class="block py-2 text-cream/85 hover:text-honeyBright">Nosotros</a>
+      <a href="#saberes" class="block py-2 text-cream/85 hover:text-honeyBright">Curiosidades</a>
+      <a href="#contacto" class="block py-2 text-cream/85 hover:text-honeyBright">Contacto</a>
+      <a
+        href="https://www.instagram.com/apicolajym_2023/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block py-2 text-honeyBright font-semibold"
+      >
+        Pedir por Instagram ↗
+      </a>
     </div>
   </header>
 
@@ -492,13 +519,13 @@
       <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-14 reveal">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-forest mb-2">
-            Catálogo informativo
+            Nuestra Cosecha
           </span>
           <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.6rem] text-charcoal mb-3">
-            Nuestra Cosecha <span class="text-caramel">•</span> Edición Artesanal
+            Dos Formatos, Misma Miel
           </h2>
           <p class="text-sm sm:text-base text-charcoal/75">
-            Presentaciones en frasco de vidrio tradicional, envasadas en origen con total trazabilidad.
+            Miel viva de monte santafesino, cosechada sin calentar y filtrada en tamiz para conservar intactos su aroma, enzimas y textura natural.
           </p>
         </div>
 
@@ -520,19 +547,12 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-3">
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-caramel border border-caramel/15">Sin pasteurizar</span>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-forest border border-forest/20">Envasado en origen</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-caramel border border-forest/20">Uso diario</span>
             </div>
-            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Miel Pura de Monte · 500 g</h3>
-            <p class="text-sm text-charcoal/75 leading-relaxed flex-1 mb-5">
-              Cosecha multifloral silvestre, notas herbales y aroma intenso. Sin pasteurizar ni mezclas industriales.
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Frasco 500 g · Uso familiar</h3>
+            <p class="text-[13.5px] sm:text-sm text-charcoal/75 leading-snug flex-1">
+              Nuestra cosecha viva de Serodino en tamaño rendidor. Ideal para compartir, cocinar y tener siempre a mano.
             </p>
-            <div class="flex items-center justify-between gap-4">
-              <button type="button" data-product="500g" class="open-modal inline-flex items-center gap-1.5 text-sm font-semibold text-caramel hover:text-wax transition-colors cursor-pointer w-fit">
-                Ver notas de cata <span class="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-              <a href="#contacto" class="text-xs font-semibold text-forest hover:underline">Consultar pedido</a>
-            </div>
           </article>
 
           <article class="reveal group bg-[#FFFDF9] rounded-3xl border border-caramel/20 p-6 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
@@ -552,26 +572,24 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-3">
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-caramel border border-caramel/15">Sin pasteurizar</span>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-forest border border-forest/20">Formato regalo</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-forest border border-forest/20">Para probar o regalar</span>
             </div>
-            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Miel Pura de Monte · 250 g</h3>
-            <p class="text-sm text-charcoal/75 leading-relaxed flex-1 mb-5">
-              Formato práctico con toda la pureza del monte santafesino. Ideal para degustar o regalar.
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Frasco 250 g · Degustación</h3>
+            <p class="text-[13.5px] sm:text-sm text-charcoal/75 leading-snug flex-1">
+              Nuestra cosecha viva de Serodino en tamaño compacto. Ideal para conocer su sabor o hacer un detalle especial.
             </p>
-            <div class="flex items-center justify-between gap-4">
-              <button type="button" data-product="250g" class="open-modal inline-flex items-center gap-1.5 text-sm font-semibold text-caramel hover:text-wax transition-colors cursor-pointer w-fit">
-                Ver notas de cata <span class="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-              <a href="#contacto" class="text-xs font-semibold text-forest hover:underline">Consultar pedido</a>
-            </div>
           </article>
+        </div>
+
+        <div class="reveal max-w-4xl mx-auto mt-10 bg-creamSoft/90 border border-caramel/20 rounded-2xl px-5 py-3.5 text-center text-xs sm:text-sm text-charcoal/85 shadow-sm">
+          ¿Te tentó alguno? Contactate con nosotros por MD en
+          <a href="https://www.instagram.com/apicolajym_2023/" target="_blank" rel="noopener noreferrer" class="text-caramel font-semibold hover:underline">@apicolajym_2023</a>.
         </div>
       </div>
     </section>
 
     <!-- 4. EL ORIGEN -->
-    <section id="origen" class="relative bg-wax-texture py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-honey/25">
+    <section id="origen" class="relative bg-origin-monte py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-honey/25">
       <div class="max-w-6xl mx-auto">
         <div class="text-center lg:text-left mb-12 reveal">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-honeyBright mb-2">
@@ -654,9 +672,19 @@
 
     <!-- 5. SABERES DE LA COLMENA -->
     <section id="saberes" class="relative bg-amber-banner pt-20 pb-12 sm:pt-24 sm:pb-14 px-4 sm:px-6 overflow-hidden">
+      <img
+        src="assets/abeja-flor.png"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none hidden lg:block absolute -left-8 bottom-6 w-44 opacity-15 botanical-ink-light select-none"
+        onerror="this.style.display='none'"
+      />
       <div class="relative z-10 max-w-4xl mx-auto text-center reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-cream/85 mb-2">
+          ¿Sabías qué?
+        </span>
         <h2 class="font-serif font-bold text-3xl sm:text-4xl text-cream mb-10 drop-shadow-sm">
-          ¿Sabías qué? <span class="text-cream/70">•</span> Saberes de la Colmena
+          Saberes de la Colmena
         </h2>
         <div class="flex items-center justify-center gap-3 sm:gap-5">
           <button id="prevFactBtn" type="button" aria-label="Curiosidad anterior" class="w-11 h-11 rounded-full bg-cream/90 hover:bg-cream text-waxDark font-bold text-lg shadow-md flex items-center justify-center shrink-0 cursor-pointer">&lt;</button>
@@ -700,6 +728,13 @@
         alt=""
         aria-hidden="true"
         class="closing-drip-full"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="assets/rama-carinata.png"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none hidden md:block absolute -left-10 bottom-2 w-48 opacity-10 botanical-ink-dark select-none"
         onerror="this.style.display='none'"
       />
 
@@ -844,30 +879,6 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    const productDetails = {
-      '500g': { badge: '500 g · Frasco de vidrio', title: 'Miel Pura de Monte · 500 g', desc: 'Cosecha multifloral silvestre de los montes de Serodino.', origin: 'Serodino, Santa Fe', notes: 'Herbales, florales y final cálido' },
-      '250g': { badge: '250 g · Formato degustación', title: 'Miel Pura de Monte · 250 g', desc: 'Presentación práctica con la misma miel cruda y trazable.', origin: 'Serodino, Santa Fe', notes: 'Suave, aromática y persistente' },
-    };
-
-    const modal = document.getElementById('productModal');
-    function closeModal() { modal.classList.add('hidden'); document.body.style.overflow = ''; }
-    document.querySelectorAll('.open-modal').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const info = productDetails[btn.dataset.product];
-        if (!info) return;
-        document.getElementById('modalBadge').textContent = info.badge;
-        document.getElementById('modalTitle').textContent = info.title;
-        document.getElementById('modalDesc').textContent = info.desc;
-        document.getElementById('modalOrigin').textContent = info.origin;
-        document.getElementById('modalNotes').textContent = info.notes;
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
-    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-    document.getElementById('closeModalBtn2').addEventListener('click', closeModal);
 
     const facts = [
       {
