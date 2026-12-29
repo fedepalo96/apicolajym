@@ -153,13 +153,13 @@
         linear-gradient(180deg, #181410 0%, #14110E 55%, #110E0B 100%);
     }
 
-    /* Matiz sutil de monte/cera para diferenciar El Origen del Hero */
+    /* Madera verdosa única para diferenciar El Origen del Hero */
     .bg-origin-monte {
-      background-color: #1A1914;
+      background-color: #161E18;
       background-image:
-        radial-gradient(ellipse 70% 50% at 25% 15%, rgba(58, 90, 64, 0.16) 0%, transparent 70%),
-        linear-gradient(180deg, rgba(22, 20, 16, 0.78) 0%, rgba(26, 23, 19, 0.9) 100%),
-        url('assets/bg-panal-oscuro.jpeg');
+        radial-gradient(ellipse 70% 50% at 25% 15%, rgba(58, 90, 64, 0.22) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(16, 22, 18, 0.62) 0%, rgba(18, 22, 18, 0.78) 100%),
+        url('assets/bg-madera-monte.jpg');
       background-size: cover, cover, cover;
       background-position: center, center, center;
     }
@@ -267,10 +267,6 @@
     .fact-transition {
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
-    .fact-transition.is-changing {
-      opacity: 0;
-      transform: translateY(6px);
-    }
   </style>
 </head>
 <body class="font-sans bg-wax text-cream antialiased overflow-x-hidden selection:bg-honey/35 selection:text-cream">
@@ -284,7 +280,7 @@
             src="assets/logo.png"
             alt="Logo ApícolaJyM"
             class="w-full h-full object-contain scale-110 header-logo-img"
-            onerror="this.outerHTML='<span class=&quot;text-honeyBright text-lg&quot;>✦</span>'"
+            onerror="this.style.display='none'"
           />
         </span>
         <div class="leading-tight">
@@ -362,7 +358,7 @@
 
       <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34rem] h-[22rem] sm:w-[54rem] sm:h-[30rem] rounded-full bg-honey/10 blur-3xl z-[1]"></div>
 
-      <!-- Esquina inferior izquierda: Planta botánica (visible en mobile y desktop) -->
+      <!-- Esquina inferior izquierda: Planta botánica -->
       <img
         src="assets/botanica-esquina-izq.png"
         alt=""
@@ -371,7 +367,8 @@
         class="hero-botanical-corner pointer-events-none absolute -bottom-1 -left-2 w-40 h-40 sm:w-56 sm:h-auto md:w-56 lg:w-64 object-contain opacity-92 sm:opacity-95 select-none z-[5]"
         onerror="this.style.display='none'"
       />
-      <!-- Abejita micro pegada a la planta inferior izquierda (solo mobile, mirando a la izquierda) -->
+
+      <!-- Abejita micro pegada a la planta inferior izquierda (solo mobile) -->
       <div class="scroll-bee pointer-events-none flex sm:hidden absolute left-14 bottom-12 z-20" data-dx="-0.4" data-dy="-0.3" data-rot="-12">
         <div class="bee-float-1">
           <img
@@ -383,7 +380,8 @@
           />
         </div>
       </div>
-      <!-- Esquina inferior derecha: Planta botánica solo en desktop (en mobile va el sello) -->
+
+      <!-- Esquina inferior derecha: Planta botánica (solo desktop) -->
       <img
         src="assets/botanica-esquina-der.png"
         alt=""
@@ -393,7 +391,7 @@
         onerror="this.style.display='none'"
       />
 
-      <!-- Abeja 1: Vuelo en picada suave hacia la izquierda -->
+      <!-- Abeja 1 -->
       <div class="scroll-bee pointer-events-none absolute left-[1.5%] sm:left-[12%] top-[28%] sm:top-[34%] z-20" data-dx="-1.35" data-dy="-0.85" data-rot="-28">
         <div class="bee-float-1">
           <img
@@ -406,7 +404,7 @@
         </div>
       </div>
 
-      <!-- Abeja 2: Tres cuartos en vuelo -->
+      <!-- Abeja 2 -->
       <div class="scroll-bee pointer-events-none absolute right-[1.5%] sm:right-[11%] top-[29%] sm:top-[36%] z-20" data-dx="1.45" data-dy="-0.75" data-rot="32">
         <div class="bee-float-2">
           <img
@@ -419,7 +417,7 @@
         </div>
       </div>
 
-      <!-- Abeja 3: En fuga hacia la izquierda (solo desktop) -->
+      <!-- Abeja 3 (solo desktop) -->
       <div class="scroll-bee pointer-events-none hidden md:block absolute left-[17%] bottom-[16%] z-20" data-dx="-1.1" data-dy="-1.05" data-rot="-36">
         <div class="bee-float-2">
           <img
@@ -432,28 +430,16 @@
         </div>
       </div>
 
-      <!-- Sello de Serodino: con respiro respecto a los bordes en mobile, grande en lg -->
+      <!-- Sello de Serodino: consolidado en un solo contenedor responsive -->
       <div
         id="serodinoSeal"
-        class="seal-reveal pointer-events-none flex absolute right-3 bottom-4 sm:hidden w-24 h-24 items-center justify-center z-20 opacity-90"
-      >
-        <img
-          src="assets/sello-serodino.png"
-          alt="Sello de Serodino"
-          class="w-full h-full object-contain rounded-full drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]"
-          onerror="this.outerHTML='<svg class=&quot;w-full h-full&quot; viewBox=&quot;0 0 120 120&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;54&quot; fill=&quot;#15120F&quot; fill-opacity=&quot;0.82&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;2.2&quot;/><line x1=&quot;8&quot; y1=&quot;50&quot; x2=&quot;112&quot; y2=&quot;50&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><line x1=&quot;8&quot; y1=&quot;70&quot; x2=&quot;112&quot; y2=&quot;70&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><text x=&quot;60&quot; y=&quot;64&quot; text-anchor=&quot;middle&quot; fill=&quot;#C9923A&quot; font-size=&quot;12&quot; font-weight=&quot;700&quot; letter-spacing=&quot;2&quot;>SERODINO</text></svg>'"
-        />
-      </div>
-
-      <div
-        id="serodinoSealDesktop"
-        class="seal-reveal pointer-events-none hidden lg:flex absolute right-[9%] bottom-[13%] w-44 h-44 items-center justify-center z-20"
+        class="seal-reveal pointer-events-none flex absolute right-3 bottom-4 lg:right-[9%] lg:bottom-[13%] w-24 h-24 lg:w-44 lg:h-44 items-center justify-center z-20 opacity-90 lg:opacity-100"
       >
         <img
           src="assets/sello-serodino.png"
           alt="Sello de Serodino"
           class="w-full h-full object-contain rounded-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]"
-          onerror="this.outerHTML='<svg class=&quot;w-full h-full&quot; viewBox=&quot;0 0 140 140&quot;><circle cx=&quot;70&quot; cy=&quot;70&quot; r=&quot;63&quot; fill=&quot;#1C1815&quot; fill-opacity=&quot;0.82&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;2&quot;/><circle cx=&quot;70&quot; cy=&quot;70&quot; r=&quot;56&quot; fill=&quot;none&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 3&quot;/><line x1=&quot;8&quot; y1=&quot;58&quot; x2=&quot;132&quot; y2=&quot;58&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><line x1=&quot;8&quot; y1=&quot;82&quot; x2=&quot;132&quot; y2=&quot;82&quot; stroke=&quot;#C9923A&quot; stroke-width=&quot;1.6&quot;/><text x=&quot;70&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#C9923A&quot; font-size=&quot;13&quot; font-weight=&quot;700&quot; letter-spacing=&quot;2.2&quot;>SERODINO</text></svg>'"
+          onerror="this.style.display='none'"
         />
       </div>
 
@@ -540,11 +526,8 @@
                 src="assets/frasco-500g.jpeg"
                 alt="Frasco Miel Pura de Monte 500 g — ApícolaJyM"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                onerror="this.style.display='none'"
               />
-              <div class="hidden w-full h-full flex items-center justify-center p-6">
-                <img src="assets/frasco-hexagonal.png" alt="Frasco Miel 500g" class="w-40 h-52 object-contain botanical-ink-light" />
-              </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-3">
               <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-caramel border border-forest/20">Uso diario</span>
@@ -565,11 +548,8 @@
                 src="assets/frasco-250g.jpeg"
                 alt="Frasco Miel Pura de Monte 250 g — ApícolaJyM"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                onerror="this.style.display='none'"
               />
-              <div class="hidden w-full h-full flex items-center justify-center p-6">
-                <img src="assets/frasco-hexagonal.png" alt="Frasco Miel 250g" class="w-36 h-44 object-contain botanical-ink-light" />
-              </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-3">
               <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-creamSoft text-forest border border-forest/20">Para probar o regalar</span>
@@ -590,6 +570,13 @@
 
     <!-- 4. EL ORIGEN -->
     <section id="origen" class="relative bg-origin-monte py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-honey/25">
+      <img
+        src="assets/rama-carinata.png"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none hidden lg:block absolute -right-8 -bottom-6 w-52 opacity-10 botanical-ink-dark select-none"
+        onerror="this.style.display='none'"
+      />
       <div class="max-w-6xl mx-auto">
         <div class="text-center lg:text-left mb-12 reveal">
           <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-honeyBright mb-2">
@@ -609,18 +596,11 @@
                     src="assets/juan-mauro-apiario.jpeg"
                     alt="Juan y Mauro sosteniendo un cuadro de miel operculada en Serodino, Santa Fe"
                     class="w-full h-full object-cover object-top"
-                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    onerror="this.style.display='none'"
                   />
-                  <div class="hidden w-full h-full flex items-center justify-center bg-[#FAF4E8] p-6">
-                    <img
-                      src="assets/rama-carinata.png"
-                      alt="Flora de Carinata en Serodino"
-                      class="w-40 h-40 object-contain botanical-ink-light"
-                    />
-                  </div>
                 </div>
                 <p class="mt-3 text-center font-serif italic text-xs sm:text-sm text-charcoal/85">
-                  Juan y Mauro — Serodino
+                  Juan &amp; Mauro — Serodino
                 </p>
               </div>
 
@@ -630,12 +610,7 @@
                     src="assets/juan-mauro-monte.jpg"
                     alt="Trabajo en el monte con ahumador y careta"
                     class="w-full h-full object-cover object-top"
-                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                  />
-                  <img
-                    src="assets/abeja-panal.png"
-                    alt="Panal artesanal"
-                    class="hidden w-full h-full object-contain botanical-ink-light p-2"
+                    onerror="this.style.display='none'"
                   />
                 </div>
                 <p class="mt-2 text-center font-serif italic text-xs sm:text-sm text-charcoal/85">
@@ -652,7 +627,7 @@
                 Productores locales
               </div>
               <h3 class="font-serif font-bold text-2xl sm:text-3xl text-cream">
-                Juan y Mauro <span class="text-honey/60">·</span> Apicultores
+                Juan &amp; Mauro <span class="text-honey/60">·</span> Apicultores
               </h3>
               <p class="text-sm sm:text-base text-cream/85 leading-relaxed">
                 En los montes de <span class="text-cream font-semibold">Serodino, Santa Fe</span>, trabajamos de forma artesanal cuidando cada colmena y el entorno natural que las rodea. Nos ocupamos personalmente de toda la trazabilidad: desde la verificación y recolección de medias alzas hasta el filtrado manual por tamiz en frío.
@@ -662,7 +637,7 @@
               </p>
               <div class="pt-2 flex flex-wrap gap-3 text-xs">
                 <span class="px-3.5 py-2 rounded-full bg-forest/25 border border-forest/40 text-cream/90">📍 Serodino · A 50 km de Rosario</span>
-                <span class="px-3.5 py-2 rounded-full bg-honey/15 border border-honey/35 text-honeyBright">✦ Directo de la colmena</span>
+                <span class="px-3.5 py-2 rounded-full bg-honey/15 border border-honey/35 text-honeyBright">✦ COSECHA LOCAL</span>
               </div>
             </div>
           </div>
@@ -792,37 +767,13 @@
     </div>
   </footer>
 
-  <!-- MODAL -->
-  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-waxDark/80 backdrop-blur-sm"></div>
-    <div class="modal-panel relative z-10 w-full max-w-lg bg-cream text-charcoal rounded-3xl p-7 sm:p-8 shadow-2xl border border-honey/40">
-      <button id="closeModalBtn" type="button" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-creamSoft text-charcoal flex items-center justify-center font-bold cursor-pointer">✕</button>
-      <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-honey text-waxDark text-xs font-bold uppercase tracking-wider mb-3"></span>
-      <h3 id="modalTitle" class="font-serif font-bold text-2xl text-charcoal mb-2"></h3>
-      <p id="modalDesc" class="text-sm text-charcoal/80 leading-relaxed mb-5"></p>
-      <div class="bg-creamSoft rounded-2xl p-4 space-y-2 text-sm border border-caramel/15 mb-6">
-        <div class="flex justify-between gap-4"><span class="text-charcoal/65 font-medium">Origen</span><span id="modalOrigin" class="font-semibold text-charcoal"></span></div>
-        <div class="flex justify-between gap-4"><span class="text-charcoal/65 font-medium">Notas de cata</span><span id="modalNotes" class="font-semibold text-charcoal"></span></div>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <a
-          href="https://www.instagram.com/apicolajym_2023/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex-1 py-3 rounded-full bg-honey hover:bg-honeyBright text-waxDark text-center text-sm font-bold transition-colors"
-        >
-          Consultar por Instagram
-        </a>
-        <button id="closeModalBtn2" type="button" class="px-6 py-3 rounded-full bg-wax text-cream text-sm font-semibold cursor-pointer">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    }
 
     const scrollBees = document.querySelectorAll('.scroll-bee');
     const serodinoSeals = document.querySelectorAll('.seal-reveal');
@@ -911,10 +862,10 @@
     function renderFact(idx) {
       factIndex = (idx + facts.length) % facts.length;
       const item = facts[factIndex];
-      factNumber.textContent = `Dato #0${factIndex + 1}`;
+      if (factNumber) factNumber.textContent = `Dato #0${factIndex + 1}`;
       if (factCounter) factCounter.textContent = `${factIndex + 1} / ${facts.length}`;
-      factTitle.textContent = item.title;
-      factBody.textContent = item.body;
+      if (factTitle) factTitle.textContent = item.title;
+      if (factBody) factBody.textContent = item.body;
       if (factTip) factTip.textContent = item.tip || '';
       if (factIllustration && item.image) {
         factIllustration.style.display = '';
@@ -922,9 +873,9 @@
       }
     }
     renderFact(0);
-    document.getElementById('prevFactBtn').addEventListener('click', () => renderFact(factIndex - 1));
-    document.getElementById('nextFactBtn').addEventListener('click', () => renderFact(factIndex + 1));
-    document.getElementById('randomFactBtn').addEventListener('click', () => renderFact(factIndex + 1));
+    document.getElementById('prevFactBtn')?.addEventListener('click', () => renderFact(factIndex - 1));
+    document.getElementById('nextFactBtn')?.addEventListener('click', () => renderFact(factIndex + 1));
+    document.getElementById('randomFactBtn')?.addEventListener('click', () => renderFact(factIndex + 1));
   </script>
 </body>
 </html>
