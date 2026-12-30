@@ -585,7 +585,7 @@
                   />
                 </div>
                 <p class="mt-3 text-center font-serif italic text-xs sm:text-sm text-charcoal/85">
-                  Juan &amp; Mauro — Serodino
+                  Juan y Mauro — Serodino
                 </p>
               </div>
 
@@ -612,7 +612,7 @@
                 Productores locales
               </div>
               <h3 class="font-serif font-bold text-2xl sm:text-3xl text-cream">
-                Juan &amp; Mauro <span class="text-honey/60">·</span> Apicultores
+                Juan y Mauro <span class="text-honey/60">·</span> Apicultores
               </h3>
               <p class="text-sm sm:text-base text-cream/85 leading-relaxed">
                 En los montes de <span class="text-cream font-semibold">Serodino, Santa Fe</span>, trabajamos de forma artesanal cuidando cada colmena y el entorno natural que las rodea. Nos ocupamos personalmente de toda la trazabilidad: desde la verificación y recolección de medias alzas hasta el filtrado manual por tamiz en frío.
@@ -668,7 +668,7 @@
         </div>
         <div class="mt-8">
           <button id="randomFactBtn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-waxDark hover:bg-wax text-cream text-sm font-semibold shadow-md cursor-pointer">
-            <span>+</span> Ver otra curiosidad
+            Ver otra curiosidad
           </button>
         </div>
       </div>
@@ -846,7 +846,14 @@
     renderFact(0);
     document.getElementById('prevFactBtn')?.addEventListener('click', () => renderFact(factIndex - 1));
     document.getElementById('nextFactBtn')?.addEventListener('click', () => renderFact(factIndex + 1));
-    document.getElementById('randomFactBtn')?.addEventListener('click', () => renderFact(factIndex + 1));
+    document.getElementById('randomFactBtn')?.addEventListener('click', () => {
+      if (facts.length <= 1) return;
+      let nextIndex = Math.floor(Math.random() * facts.length);
+      if (nextIndex === factIndex) {
+        nextIndex = (factIndex + 1) % facts.length;
+      }
+      renderFact(nextIndex);
+    });
   </script>
 </body>
 </html>
